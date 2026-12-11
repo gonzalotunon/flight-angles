@@ -1,42 +1,36 @@
 # Astroview Visor
 
-Visor 3D interactivo para estudiar los ocho ángulos que relacionan los ejes cuerpo, viento y horizonte local.
+**Explora los ocho ángulos de vuelo en 3D.** Gira el avión, cambia el sistema de referencia y observa entre qué ejes y planos se mide cada ángulo.
 
-## Descargar y abrir
+**[Descargar Astroview Visor para PC](https://github.com/gonzalotunon/astroview-visor/releases/latest)**
 
-1. Abre la [última versión](https://github.com/gonzalotunon/astroview-visor/releases/latest) y descarga el archivo que termina en `-PC.zip` en **Assets**.
-2. Extrae el ZIP y abre `Astroview-Visor/index.html` con doble clic.
-
-El HTML incluye los estilos, el modelo 3D y todos los recursos. Puedes moverlo o copiarlo a otro ordenador y abrirlo sin instalar nada ni conectarte a Internet. El navegador debe tener WebGL habilitado.
-
-Los dos archivos **Source code** que añade GitHub contienen el código fuente.
+Descarga el archivo `-PC.zip` de **Assets**, extráelo y abre `Astroview-Visor/index.html` con doble clic. Funciona sin instalación y sin conexión en un navegador con WebGL.
 
 ![Astroview Visor mostrando el ángulo de balance del avión y sus referencias geométricas](docs/visor.png)
 
-## Uso
+## Qué puedes hacer
 
-- **Mandos** permite cambiar la orientación del avión y de la velocidad. Los controles calculados se actualizan automáticamente.
-- **Ángulos** permite superponer arcos y consultar sus definiciones, fórmulas y construcciones equivalentes.
-- **Ejes** permite mostrar los cinco sistemas de referencia y los planos que ayudan a interpretar cada ángulo.
-- **Escenas** permite guardar configuraciones en el navegador. Para trasladarlas a otro equipo, usa **Exportar escena** e **Importar escena** con el archivo JSON.
+- Ajusta la orientación del avión y de la velocidad. El visor calcula los ángulos relacionados.
+- Superpone varios ángulos y consulta sus fórmulas y construcciones equivalentes.
+- Alterna entre los cinco sistemas de referencia y muestra los ejes y planos que te interesen.
+- Guarda escenas en el navegador o expórtalas como JSON para compartirlas.
 
-El visor representa la geometría de los ángulos de vuelo. La orientación del avión y la dirección de la velocidad aerodinámica se configuran mediante cinco ángulos independientes.
+<details>
+<summary>Desarrollo</summary>
 
-## Desarrollo
-
-La vista previa de desarrollo, las pruebas y la compilación requieren Node.js 20 o posterior. No hay dependencias de npm que instalar.
+Se requiere Node.js 20 o posterior. El proyecto no usa dependencias de npm.
 
 | Tarea | Comando |
 | --- | --- |
-| Abrir la vista previa en `http://127.0.0.1:4174/` | `node tools/dev.mjs` |
-| Ejecutar las pruebas | `node --test` |
-| Compilar el visor con los recursos por separado en `dist/` | `node tools/build.mjs` |
-| Generar el HTML portátil en `dist/portable/index.html` | `node tools/build.mjs --portable` |
+| Vista previa local | `node tools/dev.mjs` |
+| Pruebas | `node --test` |
+| Compilación en `dist/` | `node tools/build.mjs` |
+| HTML portátil en `dist/portable/index.html` | `node tools/build.mjs --portable` |
 
-En Windows, `Probar visor.cmd` y `Detener vista previa.cmd` abren y cierran el servidor de desarrollo. Para comprobar distintos tamaños de pantalla, abre `http://127.0.0.1:4174/preview.html`.
+La vista previa se abre en `http://127.0.0.1:4174/`. En Windows puedes usar `Probar visor.cmd` y `Detener vista previa.cmd`.
 
-[`src/geometry/`](src/geometry/) contiene el modelo 3D y sus controles. [`src/data/angles.json`](src/data/angles.json) reúne las definiciones de los ángulos. [`src/shell/`](src/shell/) contiene la interfaz y la gestión de escenas. Conserva el orden de ensamblado de la geometría en [`tools/build.mjs`](tools/build.mjs) y la compatibilidad con los archivos de escena existentes.
+El modelo y los controles están en [`src/geometry/`](src/geometry/). Las definiciones se editan en [`src/data/angles.json`](src/data/angles.json) y la interfaz y las escenas en [`src/shell/`](src/shell/). Conserva el orden de ensamblado de [`tools/build.mjs`](tools/build.mjs) y la compatibilidad con las escenas existentes.
 
-## Dependencias de terceros
+</details>
 
-El visor incluye Three.js r170 y OrbitControls bajo la [licencia MIT de Three.js](vendor/LICENSE-Three.js.txt). [Procedencia de la biblioteca](vendor/provenance.json).
+Three.js r170 y OrbitControls se incluyen bajo la [licencia MIT de Three.js](vendor/LICENSE-Three.js.txt). [Procedencia de la biblioteca](vendor/provenance.json).
