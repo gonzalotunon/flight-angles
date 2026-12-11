@@ -1,4 +1,4 @@
-// Served only by the PC development server. Never included in dist or the APK.
+// Served only by the PC development server.
 (() => {
   const build = document.currentScript.dataset.build;
   const key = 'astroview-visor-dev-session';
@@ -6,13 +6,15 @@
     const previous = JSON.parse(sessionStorage.getItem(key) || 'null');
     if (previous?.scene) window.flightLab.importScene(previous.scene);
     if (previous?.page) window.AstroviewApp.openPage(previous.page);
-    if (previous?.section) window.AstroviewApp.openSection(previous.section);
-    if (previous?.collection) window.AstroviewCollection?.restoreState?.(previous.collection);
-    if (previous?.academy) window.AstroviewAcademy?.restoreState?.(previous.academy);
     sessionStorage.removeItem(key);
   } catch (error) { console.warn('No se pudo recuperar la sesión de pruebas.', error); }
   function preserve() {
-    try { sessionStorage.setItem(key, JSON.stringify({ scene: window.flightLab.exportScene(), page: document.body.dataset.avPage, section: window.AstroviewApp.getSection(), collection: window.AstroviewCollection?.getState?.(), academy: window.AstroviewAcademy?.getState?.() })); }
+    try {
+      sessionStorage.setItem(key, JSON.stringify({
+        scene: window.flightLab.exportScene(),
+        page: document.body.dataset.avPage
+      }));
+    }
     catch { /* Scene saving in the application remains available. */ }
   }
   function notify(type, extra = {}) {

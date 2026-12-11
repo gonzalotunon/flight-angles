@@ -146,12 +146,17 @@ body.astroview-app #geometry-root.av-main{display:flex;flex-direction:column;fle
  .astroview-app .av-header{flex-basis:54px;min-height:54px;padding:5px 16px}
  .astroview-app .av-logo{width:36px;height:36px;border-radius:10px}
  .astroview-app .av-wordmark strong{font-size:20px}
- body.astroview-app #geometry-root.av-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,1fr);grid-template-rows:51px minmax(0,1fr)}
- .astroview-app .av-quick-tools{grid-column:1;grid-row:1;min-width:0;padding:5px 10px;gap:5px}
+ body.astroview-app #geometry-root.av-main{
+  display:grid;
+  grid-template-columns:minmax(245px,1fr) minmax(0,2fr);
+  grid-template-rows:51px minmax(0,1fr);
+  grid-template-areas:"settings tools" "settings visual";
+ }
+ .astroview-app .av-quick-tools{grid-area:tools;min-width:0;padding:5px 10px;gap:5px}
  .astroview-app .av-reference{font-size:9px;gap:5px}
  .astroview-app .av-rotate-button{min-width:68px;font-size:10px}
- .astroview-app .av-visual{grid-column:1;grid-row:2;height:100%;min-height:0;flex:none}
- .astroview-app .av-panel-rack{grid-column:2;grid-row:1/-1;border-top:0;border-left:1px solid #304e65}
+ .astroview-app .av-visual{grid-area:visual;height:100%;min-height:0;flex:none}
+ .astroview-app .av-panel-rack{grid-area:settings;border-top:0;border-right:1px solid #304e65}
  .astroview-app .av-pane{padding:16px 16px 24px}
  .astroview-app .av-navigation{flex-basis:55px;min-height:55px;padding:3px 20px}
  .astroview-app .av-nav-button{min-height:45px;gap:2px;font-size:9px}
@@ -162,7 +167,8 @@ body.astroview-app #geometry-root.av-main{display:flex;flex-direction:column;fle
 }
 @media(max-height:650px) and (orientation:portrait){.astroview-app .av-header{flex-basis:54px;min-height:54px}.astroview-app .av-visual{flex-basis:32dvh;min-height:185px}.astroview-app .av-navigation{flex-basis:57px;min-height:57px}.astroview-app .av-quick-tools{flex-basis:47px}}
 @media(prefers-reduced-motion:reduce){.astroview-app *{scroll-behavior:auto!important;transition:none!important}}
-/* Give text and numeric entry the available space above Android's keyboard. */
+/* Make room for an on-screen keyboard without hiding the desktop viewport. */
+@media(orientation:portrait), (max-width:599px){
 body.astroview-app.av-editing #geometry-root.av-main{display:flex;flex-direction:column}
 .astroview-app.av-editing .av-visual,.astroview-app.av-editing .av-quick-tools{display:none!important}
 .astroview-app.av-editing .av-panel-rack{display:block!important;flex:1;border:0}
@@ -173,3 +179,4 @@ body.astroview-app.av-editing #geometry-root.av-main{display:flex;flex-direction
 .astroview-app.av-editing .av-navigation{flex-basis:50px;min-height:50px;padding:3px 8px}
 .astroview-app.av-editing .av-nav-button{min-height:42px;font-size:9px;gap:2px}
 .astroview-app.av-editing .av-nav-button svg{width:18px;height:18px}
+}
