@@ -12,7 +12,7 @@
 <section><div class="section-title"><span>02</span><h2>Escenas de estudio</h2></div><div class="presets"><button data-preset="balance">Balance y proyección</button><button data-preset="level">Alas a nivel</button><button data-preset="climb">Subida simétrica</button><button data-preset="turn">Viraje con balance</button><button data-preset="slip">Resbalamiento</button><button data-preset="inverted">Vuelo invertido</button></div></section>
 <section><div class="section-title"><span>03</span><h2>Ejes y planos</h2></div><div id="visibility-controls"></div><label class="opacity-label">Opacidad de los planos <output id="opacity-value">12 %</output><input id="plane-opacity" max="0.4" min="0.02" step="0.01" type="range" value="0.12"/></label></section>
 <details><summary>Inercial, Tierra y horizonte</summary><p>Los orígenes se superponen para comparar orientaciones. Tierra y horizonte local se toman paralelos en la aproximación local. El inercial mantiene orientación geocéntrica en un instante de referencia fijo.</p><div class="geo-fields"><label>Latitud (°)<input id="latitude" max="90" min="-90" step="1" type="number" value="40"/></label><label>Longitud (°)<input id="longitude" max="180" min="-180" step="1" type="number" value="0"/></label></div></details>
-<details><summary>Convenciones del tema 2</summary><p>Secuencia Euler 3–2–1. Ejes cuerpo: x al morro, y al ala derecha, z hacia abajo. x de viento sigue la velocidad aerodinámica y z de viento está en el plano de simetría. La actitud usa 3 parámetros y la dirección del aire respecto al avión usa otros 2: hay 5 ángulos independientes, aunque mostremos 8.</p><p>Representación canónica: asientos entre −90° y +90°; guiñadas y balances entre −180° y +180°. Orientaciones equivalentes pueden tener distintas ternas de Euler. Esta pestaña permite explorar la geometría.</p></details>
+<details><summary>Convenciones de los ejes</summary><p>Secuencia Euler 3–2–1. Ejes cuerpo: x al morro, y al ala derecha, z hacia abajo. x de viento sigue la velocidad aerodinámica y z de viento está en el plano de simetría. La actitud usa 3 parámetros y la dirección del aire respecto al avión usa otros 2: hay 5 ángulos independientes, aunque mostremos 8.</p><p>Representación canónica: asientos entre −90° y +90°; guiñadas y balances entre −180° y +180°. Orientaciones equivalentes pueden tener distintas ternas de Euler. Esta pestaña permite explorar la geometría.</p></details>
 </aside>
 <div class="workspace">
 <div class="toolbar"><label>Referencia de la vista<select id="reference"><option value="h">Horizonte local · Fh</option><option value="b">Cuerpo · Fb</option><option value="w">Viento · Fw</option><option value="e">Tierra · Fe</option><option value="i">Inercial · FI</option></select></label><div class="toolbar-actions"><button aria-pressed="false" id="rotate-model">Girar avión con ratón</button><button id="reset-camera">Centrar vista</button><button id="capture">Captura PNG</button></div></div>
@@ -24,42 +24,3 @@
 <div aria-live="polite" id="toast" role="status"></div>
   <!-- ASTROVIEW:SCRIPTS -->
 </body></html>
-<!--
-
-THREE.JS LICENSE
-
-The MIT License
-
-Copyright © 2010-2024 three.js authors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-
-of this software and associated documentation files (the "Software"), to deal
-
-in the Software without restriction, including without limitation the rights
-
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-
-copies of the Software, and to permit persons to whom the Software is
-
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-
-THE SOFTWARE.
-
--->

@@ -1,6 +1,7 @@
 {
   "threeRevision": "170",
-  "source": "Astroview 1.0.0: Three.js + OrbitControls bundled together",
-  "license": "MIT (copyright header retained in source)",
+  "source": "Three.js r170 and OrbitControls, bundled for local browser use",
+  "upstream": "https://github.com/mrdoob/three.js/tree/r170",
+  "license": "MIT",
   "sha256": "e583ac3e4163484a6c797c51f9ea9def7e4945fa9dc43a25e823573692979f39"
 }

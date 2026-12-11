@@ -10,7 +10,7 @@
 <body>
 <header><div><strong>Astroview Visor</strong> <small>· Vista de desarrollo</small></div><nav aria-label="Tamaño de prueba"><button data-mode="phone" aria-pressed="true">Móvil</button><button data-mode="landscape" aria-pressed="false">Horizontal</button><button data-mode="tablet" aria-pressed="false">Tableta</button><button data-mode="desktop" aria-pressed="false">PC</button><a href="/" target="_blank" rel="noopener">Abrir app ↗</a></nav></header>
 <main id="area"><div id="holder"><iframe src="/" title="Astroview Visor en pruebas" id="app"></iframe></div></main>
-<footer><span id="status">Conectando…</span><span id="dimensions"></span><span id="note">Se actualiza al guardar · Misma interfaz que la APK; funciones nativas se comprueban en Android.</span></footer>
+<footer><span id="status">Conectando…</span><span id="dimensions"></span><span id="note">Recarga automática al guardar los cambios.</span></footer>
 <script>
 const area=document.getElementById('area'),holder=document.getElementById('holder'),frame=document.getElementById('app'),statusNode=document.getElementById('status');
 let mode=localStorage.getItem('astroview-preview-mode')||'phone';
@@ -29,7 +29,7 @@ window.addEventListener('message',event=>{
  if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.app!=='astroview-visor-dev')return;
  const {type,message}=event.data;
  statusNode.dataset.error=String(type!=='connected');
- statusNode.textContent=type==='connected'?'● Cambios en directo':type==='disconnected'?'Servidor detenido · Abre «Probar Astroview Visor»':message||'Revisando cambios…';
+ statusNode.textContent=type==='connected'?'● Cambios en directo':type==='disconnected'?'Servidor detenido · Ejecuta «node tools/dev.mjs»':message||'Revisando cambios…';
 });
 const events=new EventSource('/__dev/events');events.addEventListener('preview-reload',()=>location.reload());
 </script>

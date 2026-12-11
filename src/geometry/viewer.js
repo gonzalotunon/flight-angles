@@ -218,21 +218,11 @@ function Xx() {
       hs(e.message)
     }
     i.target.value = ""
-  }, Fe("#capture").onclick = () => {
-    zt.render(os, un), zt.domElement.toBlob(i => {
-      if (!i) {
-        hs("No se pudo generar la captura.");
-        return
-      }
-      let e = URL.createObjectURL(i),
-        t = document.createElement("a");
-      t.href = e, t.download = "astroview.png", t.click(), setTimeout(() => URL.revokeObjectURL(e), 1e3), hs("Captura guardada.")
-    }, "image/png")
   }
 }
 
 function qx(name, text, mime) {
-  saveAstroviewBlob(name, mime, new Blob([text], {
+  saveAstroviewBlob(name, new Blob([text], {
     type: mime
   }))
 }
@@ -383,12 +373,12 @@ function Jx(i) {
   }), i.remove(e)
 }
 
-var labRequested = true, labFrameLoop = null;
-function setLabActive(active) {
-  labRequested = Boolean(active);
-  labFrameLoop?.setActive(labRequested && !document.hidden);
-  fh.dataset.rendering = String(Boolean(labFrameLoop && labRequested && !document.hidden));
-  if (labRequested) cs = true;
+var viewerRequested = true, viewerFrameLoop = null;
+function setViewerActive(active) {
+  viewerRequested = Boolean(active);
+  viewerFrameLoop?.setActive(viewerRequested && !document.hidden);
+  fh.dataset.rendering = String(Boolean(viewerFrameLoop && viewerRequested && !document.hidden));
+  if (viewerRequested) cs = true;
 }
 
 function Kx() {
@@ -460,11 +450,11 @@ function Kx() {
   };
   zt.domElement.addEventListener("pointerup", s, !0), zt.domElement.addEventListener("pointercancel", s, !0), Fe("#loading").hidden = !0;
 
-  labFrameLoop = globalThis.AstroviewFrameLoop.create(() => {
+  viewerFrameLoop = globalThis.AstroviewFrameLoop.create(() => {
     In.update();
     if (cs) { zt.render(os, un); cs = false; }
   });
-  setLabActive(labRequested);
+  setViewerActive(viewerRequested);
 }
 
 function Kr(i) {
@@ -684,8 +674,8 @@ function Yt() {
     ...St.angles
   }, tv(), zt && ev(), Wx()
 }
-window.flightLab = {
-  setActive: setLabActive,
+window.AstroviewGeometry = {
+  setActive: setViewerActive,
   getState: () => JSON.parse(JSON.stringify({
     ..._h(),
     body: St.body,
@@ -730,7 +720,7 @@ window.flightLab = {
     hs("Vista simplificada de " + en[focus].s + ". Puedes ajustar los ejes y planos.");
   }
 };
-document.addEventListener('visibilitychange', () => setLabActive(labRequested));
+document.addEventListener('visibilitychange', () => setViewerActive(viewerRequested));
 try {
   Xx(), Kx(), Yt()
 } catch (i) {

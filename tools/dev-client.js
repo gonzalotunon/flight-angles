@@ -4,14 +4,14 @@
   const key = 'astroview-visor-dev-session';
   try {
     const previous = JSON.parse(sessionStorage.getItem(key) || 'null');
-    if (previous?.scene) window.flightLab.importScene(previous.scene);
+    if (previous?.scene) window.AstroviewGeometry.importScene(previous.scene);
     if (previous?.page) window.AstroviewApp.openPage(previous.page);
     sessionStorage.removeItem(key);
   } catch (error) { console.warn('No se pudo recuperar la sesión de pruebas.', error); }
   function preserve() {
     try {
       sessionStorage.setItem(key, JSON.stringify({
-        scene: window.flightLab.exportScene(),
+        scene: window.AstroviewGeometry.exportScene(),
         page: document.body.dataset.avPage
       }));
     }

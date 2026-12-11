@@ -1,10 +1,5 @@
 dist/
 .dev/
-# This repository contains the PC viewer.
-/android/
-/tools/build-android.ps1
-/tools/setup-android.py
-*.apk
 node_modules/
 *.p12
 *.jks

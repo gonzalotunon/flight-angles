@@ -34,7 +34,7 @@
     return svg;
   }
   const main = $('#geometry-root');
-  if (!main || !window.flightLab) return;
+  if (!main || !window.AstroviewGeometry) return;
   document.body.classList.add('av-ready');
   const hooks = make('div', 'av-system-hooks');
   hooks.hidden = true;
@@ -126,7 +126,6 @@
   document.body.append(hooks);
   const nav = make('nav', 'av-navigation');
   nav.setAttribute('aria-label', 'Herramientas del visor');
-  let nativeImeVisible = false;
   const isEditable = element => Boolean(element?.matches('textarea,input[type="text"],input[type="search"],input[type="number"],input:not([type])'));
 
   function revealEditable() {
@@ -142,16 +141,8 @@
     }
   });
   document.addEventListener('focusout', () => setTimeout(() => {
-    if (!nativeImeVisible && !isEditable(document.activeElement)) document.body.classList.remove('av-editing')
+    if (!isEditable(document.activeElement)) document.body.classList.remove('av-editing')
   }, 0));
-  window.addEventListener('astroview-ime', event => {
-    nativeImeVisible = Boolean(event.detail);
-    document.body.classList.toggle('av-editing', nativeImeVisible);
-    if (nativeImeVisible) {
-      requestAnimationFrame(revealEditable);
-      setTimeout(revealEditable, 120)
-    } else if (isEditable(document.activeElement)) document.activeElement.blur();
-  });
   const navButtons = new Map();
   for (const [key, label] of panelDefinitions) {
     const button = make('button', 'av-nav-button');
@@ -186,12 +177,16 @@
     expand.setAttribute('aria-label', expanded ? 'Volver a los controles' : 'Ampliar visor');
   };
 
-  function updateTouchHint() {
+  const touchInput = window.matchMedia('(pointer: coarse)');
+  function updatePointerHint() {
     const active = rotate.getAttribute('aria-pressed') === 'true';
-    $('#mouse-hint').textContent = active ? 'Arrastra para girar el avión' : 'Arrastra para orbitar · Pellizca para acercar';
+    const drag = active ? 'Arrastra para girar el avión' : 'Arrastra para orbitar';
+    const zoom = touchInput.matches ? 'Pellizca para acercar' : 'Usa la rueda para acercar';
+    $('#mouse-hint').textContent = [drag, zoom].join(' · ');
   }
-  rotate.addEventListener('click', updateTouchHint);
-  updateTouchHint();
+  rotate.addEventListener('click', updatePointerHint);
+  touchInput.addEventListener('change', updatePointerHint);
+  updatePointerHint();
   const controls = paneNodes.get('controls');
   const intro = controls.querySelector('.muted');
   if (intro) intro.textContent = 'Ajusta cinco ángulos independientes. Los demás se calculan automáticamente.';
@@ -214,8 +209,6 @@
     const row = $('#flag-' + key)?.parentElement;
     if (row?.lastChild?.nodeType === Node.TEXT_NODE) row.lastChild.textContent = label;
   }
-  for (const summary of axes.querySelectorAll('summary'))
-    if (summary.textContent.includes('Convenciones del tema')) summary.textContent = 'Convenciones del visor';
   const scenePane = paneNodes.get('scenes');
   const sceneHeading = scenePane.querySelector('.section-title h2');
   if (sceneHeading) sceneHeading.textContent = 'Escenas para explorar';
@@ -267,7 +260,7 @@
       restore.append(icon('scenes'), make('span', '', item.name));
       restore.onclick = () => {
         try {
-          window.flightLab.importScene(item.scene);
+          window.AstroviewGeometry.importScene(item.scene);
           openPage('angles');
           toast('Escena restaurada')
         } catch {
@@ -294,7 +287,7 @@
       return
     }
     try {
-      sceneLibrary.save(name, JSON.parse(window.flightLab.exportScene()));
+      sceneLibrary.save(name, JSON.parse(window.AstroviewGeometry.exportScene()));
       nameInput.value = '';
       nameInput.blur();
       renderLibrary();

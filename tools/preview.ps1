@@ -2,8 +2,14 @@ param([switch]$NoBrowser, [switch]$Stop)
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..')).TrimEnd('\', '/')
 $serverScript = Join-Path $PSScriptRoot 'dev.mjs'
-$previewUrl = 'http://127.0.0.1:4174/'
-$statusUrl = 'http://127.0.0.1:4174/__dev/status'
+$port = 4174
+if ($env:ASTROVIEW_VISOR_PORT -and (
+    ![int]::TryParse($env:ASTROVIEW_VISOR_PORT, [ref]$port) -or $port -lt 1024 -or $port -gt 65535
+)) {
+    throw 'ASTROVIEW_VISOR_PORT debe ser un puerto entre 1024 y 65535.'
+}
+$previewUrl = "http://127.0.0.1:$port/"
+$statusUrl = "${previewUrl}__dev/status"
 function Read-Status {
     try { Invoke-RestMethod -Uri $statusUrl -TimeoutSec 2 } catch { $null }
 }
@@ -21,16 +27,17 @@ if ($Stop) {
     Write-Output 'Vista previa detenida.'
     exit 0
 }
-if ($status -and !(Is-OurServer $status)) { throw 'El puerto 4173 esta ocupado por otro proyecto.' }
+if ($status -and !(Is-OurServer $status)) { throw "El puerto $port pertenece a otra vista previa." }
 if (!(Is-OurServer $status)) {
-    $nodeCommand = Get-Command node -ErrorAction SilentlyContinue
-    $nodePath = if ($nodeCommand) { $nodeCommand.Source } else {
-        Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe'
+    $nodeCommand = Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (!$nodeCommand) { throw 'Instala Node.js 20 o posterior y comprueba que node.exe este en el PATH.' }
+    $nodeVersion = & $nodeCommand.Source --version
+    if ($LASTEXITCODE -ne 0 -or $nodeVersion -notmatch '^v(\d+)\.' -or [int]$Matches[1] -lt 20) {
+        throw 'La vista previa de desarrollo requiere Node.js 20 o posterior.'
     }
-    if (!(Test-Path -LiteralPath $nodePath)) { throw 'No se encuentra Node.js (20 o posterior). Revisa README.md.' }
     $logRoot = Join-Path $projectRoot '.dev'
     New-Item -ItemType Directory -Path $logRoot -Force | Out-Null
-    $process = Start-Process -FilePath $nodePath -ArgumentList @(('"' + $serverScript + '"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logRoot 'server.log') -RedirectStandardError (Join-Path $logRoot 'server-error.log')
+    $process = Start-Process -FilePath $nodeCommand.Source -ArgumentList @(('"' + $serverScript + '"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logRoot 'server.log') -RedirectStandardError (Join-Path $logRoot 'server-error.log')
     for ($attempt = 0; $attempt -lt 40; $attempt++) {
         Start-Sleep -Milliseconds 150
         $status = Read-Status

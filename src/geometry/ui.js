@@ -1,19 +1,4 @@
-// Astroview geometry-only sidebar. No performance or trajectory UI is loaded.
-function saveAstroviewBlob(name, mime, blob) {
-  if (typeof window.AstroviewNative?.saveFile === "function") {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const payload = String(reader.result).split(",")[1];
-      if (!payload) {
-        hs("No se pudo preparar el archivo.");
-        return;
-      }
-      window.AstroviewNative.saveFile(name, mime, payload);
-    };
-    reader.onerror = () => hs("No se pudo preparar el archivo.");
-    reader.readAsDataURL(blob);
-    return;
-  }
+function saveAstroviewBlob(name, blob) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -112,7 +97,6 @@ function initializeAstroviewGeometryUI() {
   focusLabel.classList.add("focus-selector");
   root.querySelector(".toolbar").prepend(focusLabel);
   root.querySelector(".toolbar").classList.add("geometry-toolbar");
-  // WebView forwards the raw base64 payload to Android's save-file picker.
   document.getElementById("capture").onclick = () => {
     if (!zt?.domElement) {
       hs("El visor 3D todavía no está disponible.");
@@ -124,11 +108,10 @@ function initializeAstroviewGeometryUI() {
         hs("No se pudo generar la captura.");
         return;
       }
-      saveAstroviewBlob("astroview.png", "image/png", blob);
+      saveAstroviewBlob("astroview.png", blob);
     }, "image/png");
   };
-  // Native Android wrappers may use these methods for scene/file integration.
-  Object.assign(window.flightLab, {
+  Object.assign(window.AstroviewGeometry, {
     setAircraft: id => {
       pe.aircraftId = ai(id) === "plane" ? "" : id;
       Yt();

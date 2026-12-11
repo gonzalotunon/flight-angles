@@ -422,9 +422,9 @@
   };
 })();
 window.flightAngleStudy.init({
-  onFocus: key => window.flightLab.setFocus(key),
-  onToggle: key => window.flightLab.toggleVisibleAngle(key),
-  onIsolate: () => window.flightLab.isolateAngle(),
-  onSecondary: enabled => window.flightLab.setEquivalentArcs(enabled)
+  onFocus: key => window.AstroviewGeometry.setFocus(key),
+  onToggle: key => window.AstroviewGeometry.toggleVisibleAngle(key),
+  onIsolate: () => window.AstroviewGeometry.isolateAngle(),
+  onSecondary: enabled => window.AstroviewGeometry.setEquivalentArcs(enabled)
 });
-window.flightAngleStudy.update(window.flightLab.getState());
+window.flightAngleStudy.update(window.AstroviewGeometry.getState());

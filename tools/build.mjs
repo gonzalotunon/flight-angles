@@ -15,10 +15,11 @@ function insertOnce(source, marker, content) {
 }
 
 export async function build({version} = {}) {
-  const [template, vendor, geometry, styles, definitions, guide, frameLoop, sceneLibrary, shell, config, logo] =
+  const [template, vendor, vendorLicense, geometry, styles, definitions, guide, frameLoop, sceneLibrary, shell, config, logo] =
     await Promise.all([
       read('src/index.html'),
       read('vendor/three-orbit-r170.js'),
+      read('vendor/LICENSE-Three.js.txt'),
       Promise.all(geometryOrder.map(name => read(`src/geometry/${name}.js`))),
       Promise.all(styleOrder.map(name => read(`src/styles/${name}.css`))),
       read('src/data/angles.json'),
@@ -48,7 +49,13 @@ export async function build({version} = {}) {
     '<!-- ASTROVIEW:SCRIPTS -->',
     Object.keys(scripts).map(name => `<script src="${name}"></script>`).join('\n')
   );
-  const files = {'index.html': html, ...scripts, 'app.css': styles.join('\n'), 'logo.png': logo};
+  const files = {
+    'index.html': html,
+    ...scripts,
+    'app.css': styles.join('\n'),
+    'logo.png': logo,
+    'LICENSE-Three.js.txt': vendorLicense
+  };
   const hash = createHash('sha256');
   for (const [name, content] of Object.entries(files)) hash.update(name).update(content);
   const manifest = {id: hash.digest('hex').slice(0, 16), version, files: Object.keys(files)};

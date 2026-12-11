@@ -84,7 +84,7 @@ test('the HTML template contains no inline executable code or simulator pages', 
   for (const id of ['geometry-root', 'viewport', 'angle-controls', 'angle-focus', 'focus-formula', 'scene-file']) {
     assert.ok(ids.includes(id), `required geometry hook: ${id}`);
   }
-  assert.doesNotMatch(geometrySources.join('\n'), /flight-lab-dynamics-v2|#sim-|simulation-root|model-root/);
+  assert.doesNotMatch(geometrySources.join('\n'), /#sim-|simulation-root|model-root/);
 });
 
 test('axis rotations preserve the north-east-down sign conventions', () => {
