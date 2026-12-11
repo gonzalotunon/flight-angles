@@ -1,0 +1,175 @@
+/* Astroview: a touch-first, geometry-only application. */
+html:has(body.astroview-app){height:100%;background:#071525;overscroll-behavior:none}
+body.astroview-app{--av-ink:#e9f1f8;--av-muted:#93abc0;--av-line:#233d52;--av-cyan:#72d6e8;--av-amber:#f5bd62;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;margin:0;overflow:hidden;background:#071525;color:var(--av-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.astroview-app button,.astroview-app input,.astroview-app select{font-family:inherit;touch-action:manipulation}
+.astroview-app button{font-size:13px;min-height:40px;border-radius:10px}
+.astroview-app button:focus-visible,.astroview-app input:focus-visible,.astroview-app select:focus-visible{outline:2px solid #8ce7f5;outline-offset:2px}
+.astroview-app [hidden],.astroview-app .av-system-hooks{display:none!important}
+.astroview-app .av-header{display:flex;align-items:center;justify-content:space-between;flex:0 0 62px;min-height:62px;padding:8px 16px;gap:10px;background:#071525;border-bottom:1px solid #1d354a}
+.astroview-app .av-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.astroview-app .av-logo{width:42px;height:42px;object-fit:cover;border-radius:12px;border:1px solid #25435b}
+.astroview-app .av-wordmark strong{display:block;font-size:21px;font-weight:650;letter-spacing:-.7px;line-height:1.15}
+.astroview-app .av-wordmark span{display:block;font-size:10px;letter-spacing:.3px;color:#91aabf;margin-top:3px}
+.astroview-app .av-header-actions{display:flex;gap:3px;align-items:center}
+.astroview-app .av-icon-button{display:inline-flex;justify-content:center;align-items:center;flex-shrink:0;width:39px;height:39px;min-height:39px;padding:8px;border:1px solid #2a4357;background:#11273b;color:#bdd5e7;border-radius:10px}
+.astroview-app .av-icon-button svg{width:20px;height:20px}
+.astroview-app .av-icon-button:hover{background:#193a50;border-color:#568b9f}
+body.astroview-app #geometry-root.av-main{display:flex;flex-direction:column;flex:1;height:auto;min-height:0;min-width:0;overflow:hidden;background:#0b1d2e}
+.astroview-app .av-quick-tools{display:flex;align-items:center;gap:6px;flex:0 0 54px;padding:6px 12px;background:#0c2033;border-bottom:1px solid #294155}
+.astroview-app .av-reference{display:flex!important;align-items:center;gap:8px;flex:1;min-width:0;font-size:10px;color:#9fb6ca;letter-spacing:0!important;text-transform:none!important}
+.astroview-app .av-reference select{flex:1;min-width:0;width:100%;height:38px;margin:0;padding:7px 20px 7px 9px;border-radius:9px;border:1px solid #365369;background:#102a40;font-size:11px;color:#e3eef7}
+.astroview-app .av-rotate-button{min-width:75px;white-space:nowrap;min-height:38px;height:38px;padding:7px 9px;font-size:11px;background:#122d42;border-color:#365269}
+.astroview-app .av-rotate-button[aria-pressed=true]{color:#b6f1f6;background:#1b4b59;border-color:#65aab7}
+.astroview-app .av-quick-tools .av-icon-button{width:35px;height:38px;min-height:38px;padding:7px}
+.astroview-app .av-visual{display:flex;flex-direction:column;flex:0 0 clamp(230px,38dvh,390px);min-height:0;overflow:hidden;background:#e9eff6}
+.astroview-app #geometry-root .stage{flex:1!important;height:auto!important;min-height:0!important;max-height:none!important;width:100%;border:0;background:#e9eff6}
+.astroview-app #geometry-root .stage canvas{height:100%;width:100%;touch-action:none}
+.astroview-app .stage-top{left:10px;right:10px;top:10px;gap:5px}
+.astroview-app #geometry-root .stage-chip{font-size:8px;padding:5px 7px;letter-spacing:.1px;white-space:nowrap;box-shadow:0 1px 4px #2037480d}
+.astroview-app .stage-top #state-summary{display:none}
+.astroview-app .camera-views{top:auto;bottom:10px;right:10px;display:flex;flex-direction:row;gap:3px;background:#102235d9;padding:3px;border-radius:9px}
+.astroview-app #geometry-root .camera-views button{min-height:29px;padding:4px 8px;font-size:9px;border:0;background:transparent;color:#e0eaf4;border-radius:6px}
+.astroview-app #geometry-root .camera-views button.active{background:#37617d;color:white}
+.astroview-app .stage-bottom{left:10px;right:10px;bottom:52px;font-size:9px;max-width:calc(100% - 20px);line-height:1.5;pointer-events:none}
+.astroview-app .stage-bottom span:last-child{display:none}
+.astroview-app #geometry-root .av-axis-reading{flex:0 0 auto;gap:3px 6px;padding:6px 12px;min-height:30px;border-top:1px solid #becbd5;border-bottom:1px solid #274156;background:#0b2134;font-size:10px;line-height:1.5}
+.astroview-app .av-axis-reading strong{display:none}
+.astroview-app #geometry-root .av-axis-reading math{font-size:16px}
+.astroview-app #geometry-root .av-axis-reading .ag-frame-key{margin-left:auto;font-size:9px;width:auto;max-width:70%}
+.astroview-app .av-panel-rack{flex:1;min-height:0;position:relative;overflow:hidden;background:#0d2235;border-top:1px solid #314b5e}
+.astroview-app .av-pane{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#385d77 transparent;padding:18px 16px 28px;min-width:0;-webkit-overflow-scrolling:touch}
+.astroview-app .av-pane>section.configuration-panel{padding:0;margin:0;border:0;display:block;min-height:0}
+.astroview-app .section-title{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #2a455b}
+.astroview-app .section-title>span{display:none}
+.astroview-app .section-title h2{font-size:17px;font-weight:600;letter-spacing:-.3px;color:#e3eef7}
+.astroview-app .av-pane .muted{font-size:12px;line-height:1.7;color:#a0b8cd;margin-bottom:16px}
+.astroview-app .av-pane label:has(select){font-size:10px;letter-spacing:.5px;color:#9cb9cd}
+.astroview-app .av-pane select{height:42px;width:100%;max-width:100%;margin:7px 0 13px;font-size:13px;padding:8px 12px;color:#e6f1f9;background:#112b41;border-color:#3c5870;border-radius:10px}
+.astroview-app .av-pane .segmented{margin-top:13px;margin-bottom:19px;gap:7px}
+.astroview-app .av-pane .segmented button{min-height:40px;font-size:12px}
+.astroview-app .av-pane .angle-group{margin-top:20px}
+.astroview-app .av-pane .group-header strong{font-size:12px}
+.astroview-app .av-pane .angle-control{margin:15px 0 22px;padding-bottom:1px}
+.astroview-app .av-pane .angle-label{font-size:13px}
+.astroview-app .av-pane .angle-symbol{font-family:"Cambria Math",math;font-size:21px}
+.astroview-app .av-pane .number-wrap input{width:74px;height:37px;font-size:15px;border-radius:8px;border-color:#3b5b73;background:#0b2133}
+.astroview-app .av-pane .angle-control input[type=range]{height:6px;margin:17px 0 11px;accent-color:#76cada}
+.astroview-app .av-pane .check-row{min-height:40px;padding:8px 0;font-size:13px;gap:11px}
+.astroview-app .av-pane input[type=checkbox]{width:18px;height:18px;accent-color:#7cd2e3}
+.astroview-app .av-pane .check-heading{color:#87b9cd;font-size:10px;margin:18px 0 5px}
+.astroview-app .av-pane details{background:#102a3f;border:1px solid #2c4c63;border-radius:10px;padding:12px 13px;margin:15px 0;font-size:12px;line-height:1.75;color:#acc3d7}
+.astroview-app .av-pane details summary{cursor:pointer;color:#d5e5f0;font-weight:500;font-size:12px}
+.astroview-app .av-pane .presets{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.astroview-app .av-pane .presets button{min-height:47px;font-size:12px;background:#15344b;border-color:#35556c;padding:11px}
+.astroview-app .av-pane .opacity-label{display:block;margin:22px 0;font-size:12px;color:#b6cddd}
+.astroview-app .av-pane .opacity-label input{display:block;width:100%;margin-top:13px;accent-color:#71c8dd}
+.astroview-app .av-pane .geo-fields{gap:10px}
+.astroview-app .av-pane .geo-fields input{max-width:100%;width:100%;font-size:14px}
+.astroview-app #geometry-root .av-pane .study-panel.ag-study{padding:0;background:transparent;border:0;min-height:0}
+.astroview-app #geometry-root .ag-header{margin-bottom:13px;gap:12px;align-items:flex-start}
+.astroview-app #geometry-root #focus-title{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.4px}
+.astroview-app #geometry-root .ag-family{font-size:8px;letter-spacing:1.2px;margin-bottom:6px}
+.astroview-app #geometry-root #focus-value.ag-value{font-size:28px;padding-top:5px}
+.astroview-app #geometry-root .ag-selection-help{display:block;margin:0 0 12px}
+.astroview-app #geometry-root .ag-multi-help{font-size:11px;line-height:1.7;max-width:none}
+.astroview-app #geometry-root .ag-multi-actions{display:flex;margin-top:9px;gap:8px}
+.astroview-app #geometry-root .ag-multi-actions button{min-height:32px;font-size:10px}
+.astroview-app #geometry-root .ag-angle-nav{grid-template-columns:1fr 1fr;gap:12px 10px;padding:13px 0;margin:0}
+.astroview-app #geometry-root .ag-nav-group:last-child{grid-column:1/-1}
+.astroview-app #geometry-root .ag-nav-group:last-child .ag-nav-buttons{max-width:240px}
+.astroview-app #geometry-root .ag-nav-label{font-size:9px;margin-bottom:7px}
+.astroview-app #geometry-root .ag-nav-buttons{gap:5px}
+.astroview-app #geometry-root .ag-angle-shortcut{min-height:62px;gap:4px;padding:7px 4px;border-radius:9px}
+.astroview-app #geometry-root .ag-shortcut-name{font-size:9px;display:block;line-height:1.3}
+.astroview-app #geometry-root .ag-angle-shortcut .ag-shortcut-symbol{width:29px;height:29px;font-size:22px}
+.astroview-app #geometry-root .ag-visible-angles{margin-top:13px;padding:12px;border-radius:10px}
+.astroview-app #geometry-root .ag-visible-header h3{font-size:11px}
+.astroview-app #geometry-root .ag-visible-list{gap:6px}
+.astroview-app #geometry-root .ag-visible-angle{flex:1 0 calc(50% - 7px);font-size:11px;min-height:38px;padding:4px 6px 4px 4px;gap:5px}
+.astroview-app #geometry-root .ag-visible-symbol{width:24px;height:24px;font-size:19px}
+.astroview-app #geometry-root .ag-visible-value{font-size:11px}
+.astroview-app #geometry-root .ag-visible-explain{font-size:9px;margin-left:auto}
+.astroview-app #geometry-root .ag-tools{gap:12px;margin:15px 0 20px}
+.astroview-app #geometry-root .ag-isolate{min-height:38px;font-size:11px;padding:8px 11px}
+.astroview-app #geometry-root .ag-secondary-control{font-size:11px;gap:6px}
+.astroview-app #geometry-root .ag-secondary-control input{width:16px;height:16px}
+.astroview-app #geometry-root .ag-content{grid-template-columns:minmax(0,1fr);gap:14px;scroll-margin-top:8px}
+.astroview-app #geometry-root #focus-description{font-size:13px;line-height:1.8}
+.astroview-app #geometry-root .ag-measurements{grid-template-columns:1fr;border-radius:10px}
+.astroview-app #geometry-root .ag-measurement{padding:12px 14px}
+.astroview-app #geometry-root .ag-measurement:nth-child(2n){border-left:0}
+.astroview-app #geometry-root .ag-measurement:nth-child(n+2){border-top:1px solid #334c5d}
+.astroview-app #geometry-root .ag-measurement dd{font-size:12px;line-height:1.7}
+.astroview-app #geometry-root .ag-measurement dt{font-size:9px}
+.astroview-app #geometry-root .ag-formula-card{padding:15px}
+.astroview-app #geometry-root #focus-formula{font-size:20px;overflow-x:auto;max-width:100%}
+.astroview-app #geometry-root .ag-content>details{margin:0;padding:0;background:#10283c;border-radius:10px}
+.astroview-app #geometry-root .ag-content>details summary{font-size:11px;padding:13px}
+.astroview-app #geometry-root .ag-glossary-grid{grid-template-columns:1fr}
+.astroview-app #geometry-root .ag-confusion{padding:15px}
+.astroview-app #geometry-root .ag-confusion h3{font-size:14px}
+.astroview-app .av-navigation{display:flex;flex:0 0 64px;min-height:64px;align-items:stretch;padding:4px 8px 5px;gap:4px;background:#071525;border-top:1px solid #2c465a}
+.astroview-app .av-nav-button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;min-height:53px;border:0;border-radius:11px;background:transparent;color:#7897af;font-size:10px}
+.astroview-app .av-nav-button svg{height:22px;width:22px}
+.astroview-app .av-nav-button[aria-pressed=true]{color:#91e0ea;background:#15374a}
+.astroview-app .av-nav-button[aria-pressed=true] span{font-weight:650}
+.astroview-app .av-scene-actions{display:flex;gap:9px;margin:18px 0 26px}
+.astroview-app .av-scene-actions button{flex:1;font-size:12px;min-height:42px;background:#14364e;border-color:#3c6077}
+.astroview-app .av-library{margin-top:22px;padding-top:22px;border-top:1px solid #2d495e}
+.astroview-app .av-eyebrow{display:block;font-size:9px;font-weight:650;letter-spacing:1.4px;color:#7ec9db;margin-bottom:7px}
+.astroview-app .av-library h2{font-size:18px;font-weight:600;letter-spacing:-.3px;margin:0 0 8px}
+.astroview-app .av-library p{font-size:12px;line-height:1.7;color:#a6c1d4;margin:0 0 14px}
+.astroview-app .av-save-form{display:flex;gap:7px;margin-bottom:15px}
+.astroview-app .av-save-form input{flex:1;min-width:0;height:41px;padding:9px 11px;border:1px solid #3d5b72;border-radius:9px;background:#0a2033;color:#e8f3fa;font-size:13px}
+.astroview-app .av-primary{background:#296878;border-color:#5fa4b3;color:white;font-size:12px;font-weight:600;padding:8px 13px}
+.astroview-app .av-library-list{display:flex;flex-direction:column;gap:8px}
+.astroview-app .av-library-item{display:flex;align-items:center;gap:6px;border:1px solid #2b4a61;border-radius:10px;background:#112d43;overflow:hidden}
+.astroview-app .av-library-restore{display:flex;align-items:center;gap:11px;flex:1;min-width:0;padding:11px 12px;background:none;border:0;border-radius:0;text-align:left;font-size:13px;color:#d2e8f5}
+.astroview-app .av-library-restore svg{width:20px;height:20px;color:#8bc9dc;flex-shrink:0}
+.astroview-app .av-library-restore span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.astroview-app .av-library-remove{width:38px;min-height:40px;background:none;border:0;border-radius:0;color:#839db2;padding:10px}
+.astroview-app .av-library-remove svg{width:16px;height:16px}
+.astroview-app .av-empty-library{padding:14px;border:1px dashed #38596f;border-radius:9px}
+.astroview-app .av-about{max-width:360px;width:calc(100% - 40px);padding:28px 24px;color:#dcecf8;background:#0d263d;border:1px solid #44687f;border-radius:21px;text-align:center;box-shadow:0 22px 80px #0009}
+.astroview-app .av-about::backdrop{background:#020a15b8;backdrop-filter:blur(6px)}
+.astroview-app .av-about-close{position:absolute;right:11px;top:11px;border:0;background:none;width:32px;height:32px}
+.astroview-app .av-about-logo{width:112px;height:112px;object-fit:cover;border-radius:28px;margin:3px auto 22px;display:block}
+.astroview-app .av-about h2{font-size:28px;font-weight:650;letter-spacing:-1px;margin:5px 0 14px}
+.astroview-app .av-about p{font-size:13px;line-height:1.85;color:#b9cfe0}
+.astroview-app .av-about-version{margin:22px 0 15px;font-size:11px;color:#8ed3e3}
+.astroview-app .av-about small{display:block;font-size:10px;line-height:1.7;color:#849fb4;border-top:1px solid #294c66;padding-top:15px}
+.astroview-app #toast{bottom:77px;z-index:100;max-width:calc(100% - 30px);background:#173e53;border-color:#4d859b;color:#eff9fd;padding:12px 16px;font-size:12px;border-radius:12px;box-shadow:0 8px 25px #0004}
+.astroview-app.av-expanded .av-visual{flex:1}
+.astroview-app.av-expanded .av-panel-rack{display:none}
+@media(min-width:700px) and (orientation:portrait){.astroview-app .av-pane{padding:24px 32px}.astroview-app #geometry-root .ag-angle-nav{grid-template-columns:1fr 1fr .8fr}.astroview-app #geometry-root .ag-nav-group:last-child{grid-column:auto}.astroview-app #geometry-root .ag-content{grid-template-columns:1fr 1fr}.astroview-app #geometry-root .ag-measurements{grid-column:1/-1;grid-template-columns:1fr 1fr}.astroview-app #geometry-root .ag-measurement:nth-child(2n){border-left:1px solid #334c5d}}
+@media(orientation:landscape) and (min-width:600px){
+ .astroview-app .av-header{flex-basis:54px;min-height:54px;padding:5px 16px}
+ .astroview-app .av-logo{width:36px;height:36px;border-radius:10px}
+ .astroview-app .av-wordmark strong{font-size:20px}
+ body.astroview-app #geometry-root.av-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,1fr);grid-template-rows:51px minmax(0,1fr)}
+ .astroview-app .av-quick-tools{grid-column:1;grid-row:1;min-width:0;padding:5px 10px;gap:5px}
+ .astroview-app .av-reference{font-size:9px;gap:5px}
+ .astroview-app .av-rotate-button{min-width:68px;font-size:10px}
+ .astroview-app .av-visual{grid-column:1;grid-row:2;height:100%;min-height:0;flex:none}
+ .astroview-app .av-panel-rack{grid-column:2;grid-row:1/-1;border-top:0;border-left:1px solid #304e65}
+ .astroview-app .av-pane{padding:16px 16px 24px}
+ .astroview-app .av-navigation{flex-basis:55px;min-height:55px;padding:3px 20px}
+ .astroview-app .av-nav-button{min-height:45px;gap:2px;font-size:9px}
+ .astroview-app .av-nav-button svg{width:19px;height:19px}
+ .astroview-app.av-expanded #geometry-root.av-main{display:flex}
+ .astroview-app.av-expanded .av-visual{flex:1}
+ .astroview-app #toast{bottom:65px}
+}
+@media(max-height:650px) and (orientation:portrait){.astroview-app .av-header{flex-basis:54px;min-height:54px}.astroview-app .av-visual{flex-basis:32dvh;min-height:185px}.astroview-app .av-navigation{flex-basis:57px;min-height:57px}.astroview-app .av-quick-tools{flex-basis:47px}}
+@media(prefers-reduced-motion:reduce){.astroview-app *{scroll-behavior:auto!important;transition:none!important}}
+/* Give text and numeric entry the available space above Android's keyboard. */
+body.astroview-app.av-editing #geometry-root.av-main{display:flex;flex-direction:column}
+.astroview-app.av-editing .av-visual,.astroview-app.av-editing .av-quick-tools{display:none!important}
+.astroview-app.av-editing .av-panel-rack{display:block!important;flex:1;border:0}
+.astroview-app.av-editing .av-header{flex-basis:48px;min-height:48px;padding:5px 14px}
+.astroview-app.av-editing .av-logo{width:31px;height:31px;border-radius:9px}
+.astroview-app.av-editing .av-wordmark strong{font-size:18px}
+.astroview-app.av-editing .av-wordmark span{display:none}
+.astroview-app.av-editing .av-navigation{flex-basis:50px;min-height:50px;padding:3px 8px}
+.astroview-app.av-editing .av-nav-button{min-height:42px;font-size:9px;gap:2px}
+.astroview-app.av-editing .av-nav-button svg{width:18px;height:18px}
