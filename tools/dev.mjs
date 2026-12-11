@@ -5,7 +5,7 @@ import path from 'node:path';
 import { root } from './build.mjs';
 
 const host = '127.0.0.1';
-const port = Number(process.env.ASTROVIEW_VISOR_PORT || 4174);
+const port = Number(process.env.ANGULOS_DE_VUELO_PORT || 4174);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Puerto inválido.');
 const clients = new Set();
 let buildRevision = 0;
@@ -63,7 +63,7 @@ const server = http.createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   if (pathname === '/__dev/status') {
     response.setHeader('Content-Type', mime['.json']);
-    response.end(JSON.stringify({ app: 'astroview-visor-dev', root, pid: process.pid, id: manifest.id, error: buildError })); return;
+    response.end(JSON.stringify({ app: 'angulos-de-vuelo-dev', root, pid: process.pid, id: manifest.id, error: buildError })); return;
   }
   if (pathname === '/__dev/events') {
     response.writeHead(200, { 'Content-Type': 'text/event-stream', Connection: 'keep-alive' });
@@ -101,7 +101,7 @@ server.on('error', error => { console.error(`No se puede abrir el puerto ${port}
 await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, host, resolve); });
 await mkdir(path.join(root, '.dev'), { recursive: true });
 await writeFile(path.join(root, '.dev/server.json'), JSON.stringify({ pid: process.pid, root, port, started: Date.now() }));
-console.log(`Astroview Visor · http://${host}:${port}/preview.html`);
+console.log(`Ángulos de vuelo · http://${host}:${port}/preview.html`);
 let debounce;
 const watchers = ['src', 'vendor', 'preview'].map(folder => watch(path.join(root, folder), { recursive: true }, (_event, filename) => {
   if (!filename || /(?:~|\.tmp|\.swp)$/.test(filename.toString())) return;

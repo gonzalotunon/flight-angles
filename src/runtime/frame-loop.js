@@ -15,5 +15,5 @@
     }
     return Object.freeze({setActive});
   }
-  global.AstroviewFrameLoop=Object.freeze({create});
+  global.FlightAnglesFrameLoop=Object.freeze({create});
 })(globalThis);

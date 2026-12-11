@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  const definitions = __ASTROVIEW_ANGLE_DEFINITIONS__;
+  const definitions = __ANGULOS_DE_VUELO_ANGLE_DEFINITIONS__;
   const NS = "http://www.w3.org/1998/Math/MathML";
   const families = [
     ["body", "Cuerpo y horizonte", ["psi", "theta", "phi"]],
@@ -422,9 +422,9 @@
   };
 })();
 window.flightAngleStudy.init({
-  onFocus: key => window.AstroviewGeometry.setFocus(key),
-  onToggle: key => window.AstroviewGeometry.toggleVisibleAngle(key),
-  onIsolate: () => window.AstroviewGeometry.isolateAngle(),
-  onSecondary: enabled => window.AstroviewGeometry.setEquivalentArcs(enabled)
+  onFocus: key => window.FlightAnglesGeometry.setFocus(key),
+  onToggle: key => window.FlightAnglesGeometry.toggleVisibleAngle(key),
+  onIsolate: () => window.FlightAnglesGeometry.isolateAngle(),
+  onSecondary: enabled => window.FlightAnglesGeometry.setEquivalentArcs(enabled)
 });
-window.flightAngleStudy.update(window.AstroviewGeometry.getState());
+window.flightAngleStudy.update(window.FlightAnglesGeometry.getState());

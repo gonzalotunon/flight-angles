@@ -2,18 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astroview Visor · Pruebas en PC</title>
+<title>Ángulos de vuelo · Pruebas en PC</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#07111d;color:#e3edf7;font:14px system-ui,sans-serif;overflow:hidden}header{padding:13px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#102235;border-bottom:1px solid #294156}header strong{font-size:18px}header small{color:#a6bcd0}nav{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap}button,a{border:1px solid #385169;border-radius:8px;padding:8px 12px;background:#142b40;color:#dfeaf4;font:inherit;text-decoration:none;cursor:pointer}button[aria-pressed=true]{background:#74d4e4;color:#08202c;border-color:#74d4e4}button:focus-visible,a:focus-visible{outline:2px solid #f5bd62;outline-offset:2px}#area{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;padding:16px}#holder{position:relative;flex-shrink:0}iframe{border:1px solid #456077;border-radius:18px;box-shadow:0 10px 60px #0008;transform-origin:top left;background:#071525;display:block}footer{padding:9px 20px;display:flex;gap:12px;align-items:center;color:#9cb3c9;border-top:1px solid #24394d;font-size:12px;min-height:38px}#status{color:#86d8bb}#status[data-error=true]{color:#ffc080}#note{margin-left:auto;text-align:right}@media(max-width:760px){header{gap:8px;padding:10px}header small{display:none}nav{margin:0}button,a{font-size:12px;padding:7px 9px}#area{padding:8px}#note{display:none}}
 </style>
 </head>
 <body>
-<header><div><strong>Astroview Visor</strong> <small>· Vista de desarrollo</small></div><nav aria-label="Tamaño de prueba"><button data-mode="phone" aria-pressed="true">Móvil</button><button data-mode="landscape" aria-pressed="false">Horizontal</button><button data-mode="tablet" aria-pressed="false">Tableta</button><button data-mode="desktop" aria-pressed="false">PC</button><a href="/" target="_blank" rel="noopener">Abrir app ↗</a></nav></header>
-<main id="area"><div id="holder"><iframe src="/" title="Astroview Visor en pruebas" id="app"></iframe></div></main>
+<header><div><strong>Ángulos de vuelo</strong> <small>· Vista de desarrollo</small></div><nav aria-label="Tamaño de prueba"><button data-mode="phone" aria-pressed="true">Móvil</button><button data-mode="landscape" aria-pressed="false">Horizontal</button><button data-mode="tablet" aria-pressed="false">Tableta</button><button data-mode="desktop" aria-pressed="false">PC</button><a href="/" target="_blank" rel="noopener">Abrir app ↗</a></nav></header>
+<main id="area"><div id="holder"><iframe src="/" title="Ángulos de vuelo en pruebas" id="app"></iframe></div></main>
 <footer><span id="status">Conectando…</span><span id="dimensions"></span><span id="note">Recarga automática al guardar los cambios.</span></footer>
 <script>
 const area=document.getElementById('area'),holder=document.getElementById('holder'),frame=document.getElementById('app'),statusNode=document.getElementById('status');
-let mode=localStorage.getItem('astroview-preview-mode')||'phone';
+let mode=localStorage.getItem('flight-angles-preview-mode')||'phone';
 function layout(){
  const availableW=area.clientWidth-32,availableH=area.clientHeight-32;
  const dimensions={phone:[390,844],landscape:[844,390],tablet:[820,1180],desktop:[Math.max(400,availableW),Math.max(300,availableH)]};
@@ -23,10 +23,10 @@ function layout(){
  document.getElementById('dimensions').textContent=w+' × '+h;
  document.querySelectorAll('button[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
 }
-document.querySelectorAll('button[data-mode]').forEach(button=>button.onclick=()=>{mode=button.dataset.mode;localStorage.setItem('astroview-preview-mode',mode);layout()});
+document.querySelectorAll('button[data-mode]').forEach(button=>button.onclick=()=>{mode=button.dataset.mode;localStorage.setItem('flight-angles-preview-mode',mode);layout()});
 window.addEventListener('resize',layout);layout();
 window.addEventListener('message',event=>{
- if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.app!=='astroview-visor-dev')return;
+ if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.app!=='angulos-de-vuelo-dev')return;
  const {type,message}=event.data;
  statusNode.dataset.error=String(type!=='connected');
  statusNode.textContent=type==='connected'?'● Cambios en directo':type==='disconnected'?'Servidor detenido · Ejecuta «node tools/dev.mjs»':message||'Revisando cambios…';

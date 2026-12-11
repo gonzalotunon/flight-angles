@@ -1,4 +1,4 @@
-// ASTROVIEW-KEEP: aircraft-models
+// aircraft-models
 var Wr = {
   c172p: "Ala alta \xB7 montantes \xB7 tren triciclo",
   b737: "Ala en flecha \xB7 dos turbofanes",

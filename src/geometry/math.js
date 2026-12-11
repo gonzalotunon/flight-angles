@@ -1,4 +1,4 @@
-// ASTROVIEW-KEEP: geometry-math
+// geometry-math
 var Ue = i => i * Math.PI / 180,
   nt = i => i * 180 / Math.PI,
   mn = (i, e, t) => Math.max(e, Math.min(t, i)),

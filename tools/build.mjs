@@ -46,10 +46,10 @@ export async function build({version, portable = false} = {}) {
     'frame-loop.js': frameLoop,
     // The engine fragments and vendor aliases share this private scope.
     'geometry.js': `(()=>{\n${vendor}\n${geometry.join('\n')}\n})();\n`,
-    'guide.js': insertOnce(guide, '__ASTROVIEW_ANGLE_DEFINITIONS__', JSON.stringify(JSON.parse(definitions))),
+    'guide.js': insertOnce(guide, '__ANGULOS_DE_VUELO_ANGLE_DEFINITIONS__', JSON.stringify(JSON.parse(definitions))),
     'scene-library.js': sceneLibrary,
-    'app.js': `window.AstroviewVersion = ${JSON.stringify(version)};\n`
-      + insertOnce(shell, '__ASTROVIEW_LOGO_URL__', JSON.stringify(logoUrl))
+    'app.js': `window.FlightAnglesVersion = ${JSON.stringify(version)};\n`
+      + insertOnce(shell, '__ANGULOS_DE_VUELO_LOGO_URL__', JSON.stringify(logoUrl))
   };
   for (const [filename, source] of Object.entries(scripts)) new Script(source, {filename});
   const css = styles.join('\n');
@@ -60,8 +60,8 @@ export async function build({version, portable = false} = {}) {
     ))
     : Object.keys(scripts).map(name => `<script src="${name}"></script>`);
   const html = insertOnce(
-    insertOnce(template, '<!-- ASTROVIEW:STYLES -->', styleTag),
-    '<!-- ASTROVIEW:SCRIPTS -->',
+    insertOnce(template, '<!-- ANGULOS-DE-VUELO:STYLES -->', styleTag),
+    '<!-- ANGULOS-DE-VUELO:SCRIPTS -->',
     scriptTags.join('\n')
   );
   const files = portable ? {'index.html': html} : {
@@ -89,7 +89,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const portable = process.argv.includes('--portable');
     const manifest = await build({version, portable});
     const output = portable ? 'dist/portable/index.html' : 'dist/';
-    console.log(`Astroview Visor preparado en ${output} (${manifest.id})`);
+    console.log(`Ángulos de vuelo preparado en ${output} (${manifest.id})`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

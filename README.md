@@ -1,12 +1,12 @@
-# Astroview Visor
+# Ángulos de vuelo
 
-**Explora los ocho ángulos de vuelo en 3D.** Gira el avión, cambia el sistema de referencia y observa entre qué ejes y planos se mide cada ángulo.
+**Ángulos de Euler, ataque y resbalamiento en 3D.** Gira el avión, cambia el sistema de referencia y observa entre qué ejes y planos se mide cada uno de los ocho ángulos.
 
-**[Descargar Astroview Visor para PC](https://github.com/gonzalotunon/astroview-visor/releases/latest)**
+**[Descargar Ángulos de vuelo para PC](https://github.com/gonzalotunon/angulos-de-vuelo/releases/latest)**
 
-Descarga el archivo `-PC.zip` de **Assets**, extráelo y abre `Astroview-Visor/index.html` con doble clic. Funciona sin instalación y sin conexión en un navegador con WebGL.
+Descarga el archivo `-PC.zip` de **Assets**, extráelo y abre `Angulos-de-vuelo/index.html` con doble clic. Funciona sin instalación y sin conexión en un navegador con WebGL.
 
-![Astroview Visor mostrando el ángulo de balance del avión y sus referencias geométricas](docs/visor.png)
+![Ángulos de vuelo mostrando el ángulo de balance del avión y sus referencias geométricas](docs/visor.png)
 
 ## Qué puedes hacer
 

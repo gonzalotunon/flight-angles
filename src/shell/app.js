@@ -34,7 +34,7 @@
     return svg;
   }
   const main = $('#geometry-root');
-  if (!main || !window.AstroviewGeometry) return;
+  if (!main || !window.FlightAnglesGeometry) return;
   document.body.classList.add('av-ready');
   const hooks = make('div', 'av-system-hooks');
   hooks.hidden = true;
@@ -49,10 +49,10 @@
   const header = make('header', 'av-header');
   const brand = make('div', 'av-brand');
   const logo = make('img', 'av-logo');
-  logo.src = __ASTROVIEW_LOGO_URL__;
-  logo.alt = 'Astroview: avión y ángulo de ataque';
+  logo.src = __ANGULOS_DE_VUELO_LOGO_URL__;
+  logo.alt = 'Avión y ángulo de ataque';
   const wordmark = make('div', 'av-wordmark');
-  wordmark.append(make('strong', '', 'Astroview Visor'), make('span', '', 'Ángulos de vuelo'));
+  wordmark.append(make('strong', '', 'Ángulos de vuelo'), make('span', '', 'Euler, ataque y resbalamiento'));
   brand.append(logo, wordmark);
   const actions = make('div', 'av-header-actions');
   capture.replaceChildren(icon('camera'));
@@ -62,7 +62,7 @@
   const about = make('button', 'av-icon-button');
   about.type = 'button';
   about.append(icon('info'));
-  about.setAttribute('aria-label', 'Acerca de Astroview');
+  about.setAttribute('aria-label', 'Acerca de Ángulos de vuelo');
   actions.append(capture, about);
   header.append(brand, actions);
   oldHeader.replaceWith(header);
@@ -234,8 +234,8 @@
   const libraryList = make('div', 'av-library-list');
   library.append(libraryList);
   scenePane.append(library);
-  const LIBRARY_KEY = window.AstroviewSceneLibrary.KEY;
-  const sceneLibrary = window.AstroviewSceneLibrary.create(localStorage);
+  const LIBRARY_KEY = window.FlightAnglesSceneLibrary.KEY;
+  const sceneLibrary = window.FlightAnglesSceneLibrary.create(localStorage);
 
   function toast(message) {
     const el = $('#toast');
@@ -260,7 +260,7 @@
       restore.append(icon('scenes'), make('span', '', item.name));
       restore.onclick = () => {
         try {
-          window.AstroviewGeometry.importScene(item.scene);
+          window.FlightAnglesGeometry.importScene(item.scene);
           openPage('angles');
           toast('Escena restaurada')
         } catch {
@@ -287,7 +287,7 @@
       return
     }
     try {
-      sceneLibrary.save(name, JSON.parse(window.AstroviewGeometry.exportScene()));
+      sceneLibrary.save(name, JSON.parse(window.FlightAnglesGeometry.exportScene()));
       nameInput.value = '';
       nameInput.blur();
       renderLibrary();
@@ -308,9 +308,9 @@
   dialog.append(
     close,
     aboutLogo,
-    make('h2', '', 'Astroview Visor'),
+    make('h2', '', 'Ángulos de vuelo'),
     make('p', '', 'Compara ocho ángulos de vuelo en 3D. Cambia el sistema de referencia, superpone ángulos y guarda escenas para revisarlas después.'),
-    make('div', 'av-about-version', 'Versión ' + window.AstroviewVersion + ' · Funciona sin conexión')
+    make('div', 'av-about-version', 'Versión ' + window.FlightAnglesVersion + ' · Funciona sin conexión')
   );
   document.body.append(dialog);
   about.onclick = () => dialog.showModal();
@@ -340,7 +340,7 @@
     return false;
   }
 
-  window.AstroviewApp = {openPage, handleBack};
-  window.astroviewBack = handleBack;
+  window.FlightAnglesApp = {openPage, handleBack};
+  window.flightAnglesBack = handleBack;
   openPage('angles');
 })();

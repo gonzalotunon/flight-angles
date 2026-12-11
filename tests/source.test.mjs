@@ -39,7 +39,7 @@ test('bundled Three.js and OrbitControls match their recorded provenance', () =>
 });
 
 test('the production-order geometry scope parses as one classic script', () => {
-  assert.doesNotThrow(() => new Script(geometryBundle, {filename: 'astroview-geometry.js'}));
+  assert.doesNotThrow(() => new Script(geometryBundle, {filename: 'flight-angles-geometry.js'}));
   for (const [index, name] of geometryOrder.entries()) {
     assert.doesNotThrow(() => new Script(geometrySources[index], {filename: `${name}.js`}));
   }
@@ -64,7 +64,7 @@ test('the eight editable angle definitions retain the teaching content contract'
 
 test('the guide accepts the JSON definitions and the application shell parses', () => {
   const guide = read('src/guide/angle-guide.js');
-  const placeholder = '__ASTROVIEW_ANGLE_DEFINITIONS__';
+  const placeholder = '__ANGULOS_DE_VUELO_ANGLE_DEFINITIONS__';
   assert.equal(guide.split(placeholder).length - 1, 1, 'one definitions insertion point');
   const populated = guide.replace(placeholder, JSON.stringify(definitions));
   assert.doesNotThrow(() => new Script(populated, {filename: 'angle-guide.js'}));
@@ -78,8 +78,8 @@ test('the HTML template contains no inline executable code or simulator pages', 
   }
   assert.doesNotMatch(template, /\son[a-z]+\s*=/i, 'no inline event handlers');
   assert.doesNotMatch(template, /\bid\s*=\s*["'](?:simulation-root|model-root|tab-simulation|tab-model|sim-[^"']*)["']/i);
-  assert.equal(template.split('<!-- ASTROVIEW:STYLES -->').length - 1, 1);
-  assert.equal(template.split('<!-- ASTROVIEW:SCRIPTS -->').length - 1, 1);
+  assert.equal(template.split('<!-- ANGULOS-DE-VUELO:STYLES -->').length - 1, 1);
+  assert.equal(template.split('<!-- ANGULOS-DE-VUELO:SCRIPTS -->').length - 1, 1);
   const ids = [...template.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'static element IDs must be unique');
   for (const id of ['geometry-root', 'viewport', 'angle-controls', 'angle-focus', 'focus-formula', 'scene-file']) {

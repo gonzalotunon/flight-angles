@@ -1,4 +1,4 @@
-function saveAstroviewBlob(name, blob) {
+function downloadBlob(name, blob) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -7,7 +7,7 @@ function saveAstroviewBlob(name, blob) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function initializeAstroviewGeometryUI() {
+function initializeGeometryUI() {
   const root = document.querySelector("#geometry-root");
   const sidebar = root.querySelector(".sidebar");
   const sections = [...sidebar.querySelectorAll(":scope > section")];
@@ -19,7 +19,7 @@ function initializeAstroviewGeometryUI() {
   heading.className = "configuration-heading";
   const overline = document.createElement("span");
   overline.className = "eyebrow";
-  overline.textContent = "ASTROVIEW";
+  overline.textContent = "ÁNGULOS DE VUELO";
   const headingText = document.createElement("strong");
   headingText.textContent = "Visor de ángulos";
   heading.append(overline, headingText);
@@ -85,7 +85,7 @@ function initializeAstroviewGeometryUI() {
   aircraftLabel.textContent = "Representación 3D";
   const aircraft = document.createElement("select");
   aircraft.id = "geometry-aircraft";
-  aircraft.append(new Option("Avión didáctico", ""), ...astroviewAircraft.map(item => new Option(item.name, item.id)));
+  aircraft.append(new Option("Avión didáctico", ""), ...aircraftCatalog.map(item => new Option(item.name, item.id)));
   aircraft.value = pe.aircraftId;
   aircraft.onchange = () => {
     pe.aircraftId = aircraft.value;
@@ -108,10 +108,10 @@ function initializeAstroviewGeometryUI() {
         hs("No se pudo generar la captura.");
         return;
       }
-      saveAstroviewBlob("astroview.png", blob);
+      downloadBlob("angulos-de-vuelo.png", blob);
     }, "image/png");
   };
-  Object.assign(window.AstroviewGeometry, {
+  Object.assign(window.FlightAnglesGeometry, {
     setAircraft: id => {
       pe.aircraftId = ai(id) === "plane" ? "" : id;
       Yt();
@@ -128,4 +128,4 @@ function initializeAstroviewGeometryUI() {
     resetCamera: () => Kr("perspective")
   });
 }
-initializeAstroviewGeometryUI();
+initializeGeometryUI();

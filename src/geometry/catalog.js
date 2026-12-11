@@ -1,5 +1,5 @@
-// ASTROVIEW: silhouettes only; no aerodynamic/performance records.
-var astroviewAircraft = [{
+// ANGULOS-DE-VUELO: silhouettes only; no aerodynamic/performance records.
+var aircraftCatalog = [{
   "id": "c172p",
   "name": "Cessna 172P"
 }, {
@@ -18,4 +18,4 @@ var astroviewAircraft = [{
   "id": "p51d",
   "name": "P-51D Mustang"
 }];
-document.body.classList.add('refined-interface', 'astroview-app');
+document.body.classList.add('refined-interface', 'flight-angles-app');

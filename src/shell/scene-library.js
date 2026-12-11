@@ -1,5 +1,6 @@
 (function(global){
   'use strict';
+  // Keep the storage key so saved scenes survive the project rename.
   const KEY='astroview-library-v1',LIMIT=30;
   function create(storage){
     function list(){
@@ -27,5 +28,5 @@
     }
     return Object.freeze({list,save,remove});
   }
-  global.AstroviewSceneLibrary=Object.freeze({create,KEY,LIMIT});
+  global.FlightAnglesSceneLibrary=Object.freeze({create,KEY,LIMIT});
 })(globalThis);

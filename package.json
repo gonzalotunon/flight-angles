@@ -1,6 +1,6 @@
 {
-  "name": "astroview-visor",
-  "version": "1.0.2",
+  "name": "angulos-de-vuelo",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "Visor 3D de ángulos y sistemas de referencia de vuelo",

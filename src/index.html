@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><title>Astroview Visor · Ángulos de vuelo</title>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><title>Ángulos de vuelo</title>
 
-  <!-- ASTROVIEW:STYLES -->
+  <!-- ANGULOS-DE-VUELO:STYLES -->
 </head>
-<body class="astroview-app">
-<header class="topbar"><div class="brand"><span class="brand-mark">↗</span><div><strong>Astroview</strong><span>ÁNGULOS · EJES · ORIENTACIÓN</span></div></div><div class="top-actions"><span class="offline"><i></i> Local · Sin conexión</span><button id="save-scene" title="Guardar ángulos, planos y referencia en un archivo">Guardar escena</button><button id="load-scene">Abrir escena</button><input accept=".json" hidden="" id="scene-file" type="file"/></div></header>
-<main aria-label="Astroview Visor · visor geométrico de ángulos de vuelo" id="geometry-root">
+<body class="flight-angles-app">
+<header class="topbar"><div class="brand"><span class="brand-mark">↗</span><div><strong>Ángulos de vuelo</strong><span>ÁNGULOS · EJES · ORIENTACIÓN</span></div></div><div class="top-actions"><span class="offline"><i></i> Local · Sin conexión</span><button id="save-scene" title="Guardar ángulos, planos y referencia en un archivo">Guardar escena</button><button id="load-scene">Abrir escena</button><input accept=".json" hidden="" id="scene-file" type="file"/></div></header>
+<main aria-label="Visor 3D de ángulos de vuelo" id="geometry-root">
 <aside class="sidebar">
 <section><div class="section-title"><span>01</span><h2>Orientación</h2></div><p class="muted">Elige qué grupo controlar. Los otros ángulos se calculan de forma compatible.</p><div aria-label="Ángulos independientes" class="segmented" role="group"><button aria-pressed="true" class="active" id="mode-body">Cuerpo + α, β</button><button aria-pressed="false" id="mode-wind">Viento + α, β</button></div><div id="angle-controls"></div><div class="warning" hidden="" id="singularity">Cerca del asiento ±90°, guiñada y balance dejan de ser únicos. La orientación 3D sigue siendo válida.</div></section>
 <section><div class="section-title"><span>02</span><h2>Escenas de estudio</h2></div><div class="presets"><button data-preset="balance">Balance y proyección</button><button data-preset="level">Alas a nivel</button><button data-preset="climb">Subida simétrica</button><button data-preset="turn">Viraje con balance</button><button data-preset="slip">Resbalamiento</button><button data-preset="inverted">Vuelo invertido</button></div></section>
@@ -22,5 +22,5 @@
 </div>
 </main>
 <div aria-live="polite" id="toast" role="status"></div>
-  <!-- ASTROVIEW:SCRIPTS -->
+  <!-- ANGULOS-DE-VUELO:SCRIPTS -->
 </body></html>

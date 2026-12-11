@@ -1,4 +1,4 @@
-// ASTROVIEW-KEEP: viewer-scene-api
+// viewer-scene-api
 var Fe = i => document.querySelector(i),
   ph = i => [...document.querySelectorAll(i)],
   en = {
@@ -118,8 +118,10 @@ var Fe = i => document.querySelector(i),
     equivalentArcs: !1,
     visibleAngles: ["phi"]
   };
+// Keep the storage key so updating at the same URL restores the previous scene.
+const sceneStorageKey = "astroview-scene-v1";
 try {
-  let i = JSON.parse(localStorage.getItem("astroview-scene-v1"));
+  let i = JSON.parse(localStorage.getItem(sceneStorageKey));
   i && Ud(i, !1)
 } catch {}
 var St, zt, os, un, In, Qt, Dn, xn, ir = {},
@@ -152,7 +154,7 @@ function hs(i) {
 
 function Wx() {
   try {
-    localStorage.setItem("astroview-scene-v1", JSON.stringify(_h()))
+    localStorage.setItem(sceneStorageKey, JSON.stringify(_h()))
   } catch {}
 }
 
@@ -209,7 +211,7 @@ function Xx() {
   };
   ph("[data-preset]").forEach(i => i.onclick = () => Yx(i.dataset.preset)), ph("[data-camera]").forEach(i => i.onclick = () => Kr(i.dataset.camera)), Fe("#reset-camera").onclick = () => Kr("perspective"), Fe("#rotate-model").onclick = () => {
     pe.rotate = !pe.rotate, Fe("#rotate-model").setAttribute("aria-pressed", pe.rotate), Fe("#mouse-hint").textContent = pe.rotate ? "Arrastra para girar el avi\xF3n \xB7 Rueda para acercar" : "Arrastra para orbitar \xB7 Rueda para acercar \xB7 Bot\xF3n derecho para desplazar", hs(pe.rotate ? "Giro del avi\xF3n activo. \u03B1 y \u03B2 se conservan." : "Arrastre de c\xE1mara activo.")
-  }, Fe("#save-scene").onclick = () => qx("astroview-escena.json", JSON.stringify(_h(), null, 2), "application/json"), Fe("#load-scene").onclick = () => Fe("#scene-file").click(), Fe("#scene-file").onchange = async i => {
+  }, Fe("#save-scene").onclick = () => qx("angulos-de-vuelo-escena.json", JSON.stringify(_h(), null, 2), "application/json"), Fe("#load-scene").onclick = () => Fe("#scene-file").click(), Fe("#scene-file").onchange = async i => {
     try {
       let e = i.target.files[0];
       if (!e) return;
@@ -222,7 +224,7 @@ function Xx() {
 }
 
 function qx(name, text, mime) {
-  saveAstroviewBlob(name, new Blob([text], {
+  downloadBlob(name, new Blob([text], {
     type: mime
   }))
 }
@@ -450,7 +452,7 @@ function Kx() {
   };
   zt.domElement.addEventListener("pointerup", s, !0), zt.domElement.addEventListener("pointercancel", s, !0), Fe("#loading").hidden = !0;
 
-  viewerFrameLoop = globalThis.AstroviewFrameLoop.create(() => {
+  viewerFrameLoop = globalThis.FlightAnglesFrameLoop.create(() => {
     In.update();
     if (cs) { zt.render(os, un); cs = false; }
   });
@@ -674,7 +676,7 @@ function Yt() {
     ...St.angles
   }, tv(), zt && ev(), Wx()
 }
-window.AstroviewGeometry = {
+window.FlightAnglesGeometry = {
   setActive: setViewerActive,
   getState: () => JSON.parse(JSON.stringify({
     ..._h(),

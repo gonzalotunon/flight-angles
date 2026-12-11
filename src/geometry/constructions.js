@@ -1,4 +1,4 @@
-// ASTROVIEW-KEEP: angle-constructions
+// angle-constructions
 function Xr(i, e) {
   let t = i.angles,
     n = i.body,
