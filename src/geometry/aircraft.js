@@ -1,12 +1,12 @@
 // aircraft-models
 var Wr = {
-  c172p: "Ala alta \xB7 montantes \xB7 tren triciclo",
-  b737: "Ala en flecha \xB7 dos turbofanes",
-  j3cub: "Ala alta \xB7 tren de cola \xB7 h\xE9lice",
-  sgs126: "Planeador \xB7 alas largas \xB7 rueda central",
-  p51d: "Ala baja \xB7 cabina de burbuja \xB7 cuatro palas",
-  albatross: "Alas extendidas \xB7 plumaje y pico",
-  plane: "Avi\xF3n did\xE1ctico de referencia"
+  c172p: "High wing · Struts · Tricycle gear",
+  b737: "Swept wing · Twin turbofans",
+  j3cub: "High wing · Tailwheel · Propeller",
+  sgs126: "Glider · Long wings · Main wheel",
+  p51d: "Low wing · Bubble canopy · Four-blade propeller",
+  albatross: "Outstretched wings · Feathers and beak",
+  plane: "Generic training aircraft"
 };
 
 function ai(i) {

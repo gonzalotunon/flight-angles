@@ -1,4 +1,4 @@
-/* Ángulos de vuelo: a touch-first, geometry-only application. */
+/* Flight Angles: a touch-first, geometry-only application. */
 html:has(body.flight-angles-app){height:100%;background:#071525;overscroll-behavior:none}
 body.flight-angles-app{--av-ink:#e9f1f8;--av-muted:#93abc0;--av-line:#233d52;--av-cyan:#72d6e8;--av-amber:#f5bd62;display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;margin:0;overflow:hidden;background:#071525;color:var(--av-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 .flight-angles-app button,.flight-angles-app input,.flight-angles-app select{font-family:inherit;touch-action:manipulation}

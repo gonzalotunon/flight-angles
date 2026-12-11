@@ -10,13 +10,13 @@ const geometryOrder = ['catalog', 'math', 'aircraft', 'constructions', 'viewer',
 const styleOrder = ['base', 'guide', 'geometry-layout', 'app'];
 
 function insertOnce(source, marker, content) {
-  if (source.split(marker).length !== 2) throw new Error('Marcador inválido: ' + marker);
+  if (source.split(marker).length !== 2) throw new Error('Invalid template marker: ' + marker);
   return source.replace(marker, () => content);
 }
 
 function inlineElement(tag, source) {
   const parserTokens = tag === 'script' ? /<!--|<\/?script(?=[\s/>])/i : /<\/style(?=[\s/>])/i;
-  if (parserTokens.test(source)) throw new Error(`El contenido de ${tag} contiene un delimitador HTML.`);
+  if (parserTokens.test(source)) throw new Error(`The ${tag} content contains an HTML delimiter.`);
   return `<${tag}>\n${source}\n</${tag}>`;
 }
 
@@ -39,17 +39,17 @@ export async function build({version, portable = false} = {}) {
 
   version ??= JSON.parse(config).version;
   if (typeof version !== 'string' || !/^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$/.test(version)) {
-    throw new Error('Versión de aplicación inválida.');
+    throw new Error('Invalid application version.');
   }
   const logoUrl = portable ? `data:image/png;base64,${logo.toString('base64')}` : 'logo.png';
   const scripts = {
     'frame-loop.js': frameLoop,
     // The engine fragments and vendor aliases share this private scope.
     'geometry.js': `(()=>{\n${vendor}\n${geometry.join('\n')}\n})();\n`,
-    'guide.js': insertOnce(guide, '__ANGULOS_DE_VUELO_ANGLE_DEFINITIONS__', JSON.stringify(JSON.parse(definitions))),
+    'guide.js': insertOnce(guide, '__FLIGHT_ANGLES_ANGLE_DEFINITIONS__', JSON.stringify(JSON.parse(definitions))),
     'scene-library.js': sceneLibrary,
     'app.js': `window.FlightAnglesVersion = ${JSON.stringify(version)};\n`
-      + insertOnce(shell, '__ANGULOS_DE_VUELO_LOGO_URL__', JSON.stringify(logoUrl))
+      + insertOnce(shell, '__FLIGHT_ANGLES_LOGO_URL__', JSON.stringify(logoUrl))
   };
   for (const [filename, source] of Object.entries(scripts)) new Script(source, {filename});
   const css = styles.join('\n');
@@ -60,8 +60,8 @@ export async function build({version, portable = false} = {}) {
     ))
     : Object.keys(scripts).map(name => `<script src="${name}"></script>`);
   const html = insertOnce(
-    insertOnce(template, '<!-- ANGULOS-DE-VUELO:STYLES -->', styleTag),
-    '<!-- ANGULOS-DE-VUELO:SCRIPTS -->',
+    insertOnce(template, '<!-- FLIGHT-ANGLES:STYLES -->', styleTag),
+    '<!-- FLIGHT-ANGLES:SCRIPTS -->',
     scriptTags.join('\n')
   );
   const files = portable ? {'index.html': html} : {
@@ -85,11 +85,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     const flag = process.argv.indexOf('--app-version');
     const version = flag < 0 ? undefined : process.argv[flag + 1];
-    if (flag >= 0 && !version) throw new Error('Falta el valor de --app-version.');
+    if (flag >= 0 && !version) throw new Error('Missing value for --app-version.');
     const portable = process.argv.includes('--portable');
     const manifest = await build({version, portable});
     const output = portable ? 'dist/portable/index.html' : 'dist/';
-    console.log(`Ángulos de vuelo preparado en ${output} (${manifest.id})`);
+    console.log(`Flight Angles built at ${output} (${manifest.id})`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

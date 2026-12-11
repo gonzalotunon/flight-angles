@@ -1,4 +1,4 @@
-// ANGULOS-DE-VUELO: silhouettes only; no aerodynamic/performance records.
+// FLIGHT-ANGLES: silhouettes only; no aerodynamic/performance records.
 var aircraftCatalog = [{
   "id": "c172p",
   "name": "Cessna 172P"
@@ -7,7 +7,7 @@ var aircraftCatalog = [{
   "name": "Boeing 737"
 }, {
   "id": "albatross",
-  "name": "Albatros"
+  "name": "Albatross"
 }, {
   "id": "j3cub",
   "name": "Piper J-3 Cub"

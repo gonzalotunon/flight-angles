@@ -5,8 +5,8 @@ import path from 'node:path';
 import { root } from './build.mjs';
 
 const host = '127.0.0.1';
-const port = Number(process.env.ANGULOS_DE_VUELO_PORT || 4174);
-if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Puerto inválido.');
+const port = Number(process.env.FLIGHT_ANGLES_PORT || 4174);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid port.');
 const clients = new Set();
 let buildRevision = 0;
 const snapshots = new Map();
@@ -39,7 +39,7 @@ async function rebuild() {
       const changed = next.id !== manifest.id;
       manifest = next;
       buildError = null;
-      if (changed) { console.log(`Actualizado ${manifest.id}`); send('reload', manifest); }
+      if (changed) { console.log(`Updated ${manifest.id}`); send('reload', manifest); }
       else send('ready', manifest);
     } catch (error) {
       buildError = error.message;
@@ -53,7 +53,7 @@ async function rebuild() {
 const server = http.createServer(async (request, response) => {
   // Local preview only. Reject DNS rebinding and never expose the workspace.
   if (![`${host}:${port}`, `localhost:${port}`].includes(request.headers.host)) {
-    response.writeHead(403).end('Acceso local requerido.'); return;
+    response.writeHead(403).end('Local access only.'); return;
   }
   if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405).end(); return; }
   let pathname, requestUrl;
@@ -63,7 +63,7 @@ const server = http.createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   if (pathname === '/__dev/status') {
     response.setHeader('Content-Type', mime['.json']);
-    response.end(JSON.stringify({ app: 'angulos-de-vuelo-dev', root, pid: process.pid, id: manifest.id, error: buildError })); return;
+    response.end(JSON.stringify({ app: 'flight-angles-dev', root, pid: process.pid, id: manifest.id, error: buildError })); return;
   }
   if (pathname === '/__dev/events') {
     response.writeHead(200, { 'Content-Type': 'text/event-stream', Connection: 'keep-alive' });
@@ -80,10 +80,10 @@ const server = http.createServer(async (request, response) => {
       const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
       const requestedBuild = requestUrl.searchParams.get('build');
       const snapshot = snapshots.get(requestedBuild || manifest.id);
-      if (!snapshot) { response.writeHead(409).end('Recarga la vista para usar la versión actual.'); return; }
+      if (!snapshot) { response.writeHead(409).end('Reload the preview to use the current build.'); return; }
       served = snapshot.manifest;
       // A build manifest is also the allowlist. No src, signing, docs, or logs.
-      if (![...served.files, 'build.json'].includes(relative)) { response.writeHead(404).end('No encontrado'); return; }
+      if (![...served.files, 'build.json'].includes(relative)) { response.writeHead(404).end('Not found'); return; }
       file = path.join(root, 'dist', relative);
       content = relative === 'build.json' ? Buffer.from(JSON.stringify(served)) : snapshot.assets.get(relative);
     }
@@ -94,14 +94,14 @@ const server = http.createServer(async (request, response) => {
     }
     response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
     response.end(request.method === 'HEAD' ? undefined : content);
-  } catch { response.writeHead(404).end('No encontrado'); }
+  } catch { response.writeHead(404).end('Not found'); }
 });
 
-server.on('error', error => { console.error(`No se puede abrir el puerto ${port}: ${error.message}`); process.exitCode = 1; });
+server.on('error', error => { console.error(`Could not open port ${port}: ${error.message}`); process.exitCode = 1; });
 await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, host, resolve); });
 await mkdir(path.join(root, '.dev'), { recursive: true });
 await writeFile(path.join(root, '.dev/server.json'), JSON.stringify({ pid: process.pid, root, port, started: Date.now() }));
-console.log(`Ángulos de vuelo · http://${host}:${port}/preview.html`);
+console.log(`Flight Angles · http://${host}:${port}/preview.html`);
 let debounce;
 const watchers = ['src', 'vendor', 'preview'].map(folder => watch(path.join(root, folder), { recursive: true }, (_event, filename) => {
   if (!filename || /(?:~|\.tmp|\.swp)$/.test(filename.toString())) return;

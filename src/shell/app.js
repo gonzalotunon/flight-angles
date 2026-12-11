@@ -49,20 +49,20 @@
   const header = make('header', 'av-header');
   const brand = make('div', 'av-brand');
   const logo = make('img', 'av-logo');
-  logo.src = __ANGULOS_DE_VUELO_LOGO_URL__;
-  logo.alt = 'Avión y ángulo de ataque';
+  logo.src = __FLIGHT_ANGLES_LOGO_URL__;
+  logo.alt = 'Aircraft and angle of attack';
   const wordmark = make('div', 'av-wordmark');
-  wordmark.append(make('strong', '', 'Ángulos de vuelo'), make('span', '', 'Euler, ataque y resbalamiento'));
+  wordmark.append(make('strong', '', 'Flight Angles'), make('span', '', 'Euler angles, angle of attack, and sideslip'));
   brand.append(logo, wordmark);
   const actions = make('div', 'av-header-actions');
   capture.replaceChildren(icon('camera'));
   capture.className = 'av-icon-button';
-  capture.title = 'Guardar imagen';
-  capture.setAttribute('aria-label', 'Guardar imagen');
+  capture.title = 'Save image';
+  capture.setAttribute('aria-label', 'Save image');
   const about = make('button', 'av-icon-button');
   about.type = 'button';
   about.append(icon('info'));
-  about.setAttribute('aria-label', 'Acerca de Ángulos de vuelo');
+  about.setAttribute('aria-label', 'About Flight Angles');
   actions.append(capture, about);
   header.append(brand, actions);
   oldHeader.replaceWith(header);
@@ -77,29 +77,29 @@
   hooks.append(focus);
   const quick = make('div', 'av-quick-tools');
   reference.className = 'av-reference';
-  if (reference.firstChild?.nodeType === Node.TEXT_NODE) reference.firstChild.textContent = 'Referencia';
+  if (reference.firstChild?.nodeType === Node.TEXT_NODE) reference.firstChild.textContent = 'Reference';
   center.replaceChildren(icon('center'));
   center.className = 'av-icon-button';
-  center.setAttribute('aria-label', 'Centrar vista');
-  center.title = 'Centrar vista';
-  rotate.textContent = 'Girar avión';
+  center.setAttribute('aria-label', 'Reset view');
+  center.title = 'Reset view';
+  rotate.textContent = 'Rotate aircraft';
   rotate.className = 'av-rotate-button';
-  rotate.title = 'Alternar entre girar el avión y mover la cámara';
+  rotate.title = 'Switch between rotating the aircraft and orbiting the camera';
   const expand = make('button', 'av-icon-button av-expand');
   expand.type = 'button';
   expand.append(icon('expand'));
-  expand.setAttribute('aria-label', 'Ampliar visor');
+  expand.setAttribute('aria-label', 'Expand viewer');
   expand.setAttribute('aria-pressed', 'false');
   quick.append(reference, rotate, center, expand);
   const visual = make('section', 'av-visual');
-  visual.setAttribute('aria-label', 'Visor 3D');
+  visual.setAttribute('aria-label', '3D viewer');
   visual.append(stage);
   const panels = make('div', 'av-panel-rack');
   const panelDefinitions = [
-    ['controls', 'Mandos', 0],
-    ['angles', 'Ángulos', null],
-    ['axes', 'Ejes', 1],
-    ['scenes', 'Escenas', 2]
+    ['controls', 'Controls', 0],
+    ['angles', 'Angles', null],
+    ['axes', 'Axes', 1],
+    ['scenes', 'Scenes', 2]
   ];
   const paneNodes = new Map();
   for (const [key, label, index] of panelDefinitions) {
@@ -125,7 +125,7 @@
   main.classList.add('av-main');
   document.body.append(hooks);
   const nav = make('nav', 'av-navigation');
-  nav.setAttribute('aria-label', 'Herramientas del visor');
+  nav.setAttribute('aria-label', 'Viewer controls');
   const isEditable = element => Boolean(element?.matches('textarea,input[type="text"],input[type="search"],input[type="number"],input:not([type])'));
 
   function revealEditable() {
@@ -174,14 +174,14 @@
   expand.onclick = () => {
     const expanded = document.body.classList.toggle('av-expanded');
     expand.setAttribute('aria-pressed', String(expanded));
-    expand.setAttribute('aria-label', expanded ? 'Volver a los controles' : 'Ampliar visor');
+    expand.setAttribute('aria-label', expanded ? 'Return to controls' : 'Expand viewer');
   };
 
   const touchInput = window.matchMedia('(pointer: coarse)');
   function updatePointerHint() {
     const active = rotate.getAttribute('aria-pressed') === 'true';
-    const drag = active ? 'Arrastra para girar el avión' : 'Arrastra para orbitar';
-    const zoom = touchInput.matches ? 'Pellizca para acercar' : 'Usa la rueda para acercar';
+    const drag = active ? 'Drag to rotate the aircraft' : 'Drag to orbit';
+    const zoom = touchInput.matches ? 'Pinch to zoom' : 'Scroll to zoom';
     $('#mouse-hint').textContent = [drag, zoom].join(' · ');
   }
   rotate.addEventListener('click', updatePointerHint);
@@ -189,21 +189,21 @@
   updatePointerHint();
   const controls = paneNodes.get('controls');
   const intro = controls.querySelector('.muted');
-  if (intro) intro.textContent = 'Ajusta cinco ángulos independientes. Los demás se calculan automáticamente.';
+  if (intro) intro.textContent = 'Adjust five independent angles. The viewer calculates the rest.';
   const heading = controls.querySelector('.section-title h2');
-  if (heading) heading.textContent = 'Orientación del avión';
+  if (heading) heading.textContent = 'Aircraft orientation';
   const axes = paneNodes.get('axes');
   const axesHeading = axes.querySelector('.section-title h2');
-  if (axesHeading) axesHeading.textContent = 'Ejes y planos';
+  if (axesHeading) axesHeading.textContent = 'Axes and planes';
   const planeNames = {
-    symmetry: 'Simetría del cuerpo (x–z)',
-    transverse: 'Transversal del cuerpo (y–z)',
-    bodywing: 'Plano del cuerpo (x–y)',
-    windsymmetry: 'Plano de viento (x–z)',
-    windtransverse: 'Transversal de viento (y–z)',
-    projection: 'Proyección horizontal del eje y del cuerpo',
-    intersection: 'Referencia horizontal del cuerpo',
-    turnNormal: 'Referencia horizontal de la velocidad'
+    symmetry: 'Body symmetry plane (x–z)',
+    transverse: 'Body transverse plane (y–z)',
+    bodywing: 'Body plane (x–y)',
+    windsymmetry: 'Wind plane (x–z)',
+    windtransverse: 'Wind transverse plane (y–z)',
+    projection: 'Horizontal projection of the body y-axis',
+    intersection: 'Body horizontal reference',
+    turnNormal: 'Wind horizontal reference'
   };
   for (const [key, label] of Object.entries(planeNames)) {
     const row = $('#flag-' + key)?.parentElement;
@@ -211,23 +211,23 @@
   }
   const scenePane = paneNodes.get('scenes');
   const sceneHeading = scenePane.querySelector('.section-title h2');
-  if (sceneHeading) sceneHeading.textContent = 'Escenas para explorar';
+  if (sceneHeading) sceneHeading.textContent = 'Example scenes';
   const sceneActions = make('div', 'av-scene-actions');
-  save.textContent = 'Exportar escena';
-  load.textContent = 'Importar escena';
+  save.textContent = 'Export scene';
+  load.textContent = 'Import scene';
   sceneActions.append(save, load);
   scenePane.append(sceneActions);
   const library = make('section', 'av-library');
-  library.append(make('div', 'av-eyebrow', 'TUS ESCENAS'), make('h2', '', 'Escenas guardadas'));
-  const libraryDescription = make('p', '', 'Guarda una orientación y los ángulos que quieres comparar.');
+  library.append(make('div', 'av-eyebrow', 'YOUR SCENES'), make('h2', '', 'Saved scenes'));
+  const libraryDescription = make('p', '', 'Save an orientation and the angles you want to compare.');
   library.append(libraryDescription);
   const form = make('form', 'av-save-form'),
     nameInput = make('input', '');
   nameInput.type = 'text';
   nameInput.maxLength = 40;
-  nameInput.placeholder = 'Nombre de la escena';
-  nameInput.setAttribute('aria-label', 'Nombre de la escena');
-  const add = make('button', 'av-primary', 'Guardar');
+  nameInput.placeholder = 'Scene name';
+  nameInput.setAttribute('aria-label', 'Scene name');
+  const add = make('button', 'av-primary', 'Save');
   add.type = 'submit';
   form.append(nameInput, add);
   library.append(form);
@@ -250,7 +250,7 @@
     try { collection = sceneLibrary.list(); add.disabled = false; }
     catch (error) { libraryList.append(make('p','av-empty-library',error.message)); add.disabled = true; return; }
     if (!collection.length) {
-      libraryList.append(make('p', 'av-empty-library', 'Aún no hay escenas guardadas.'));
+      libraryList.append(make('p', 'av-empty-library', 'No saved scenes yet.'));
       return
     }
     for (const item of collection) {
@@ -262,18 +262,18 @@
         try {
           window.FlightAnglesGeometry.importScene(item.scene);
           openPage('angles');
-          toast('Escena restaurada')
+          toast('Scene restored')
         } catch {
-          toast('No se pudo abrir esta escena')
+          toast('Could not open this scene')
         }
       };
       const remove = make('button', 'av-library-remove');
       remove.type = 'button';
       remove.append(icon('close'));
-      remove.setAttribute('aria-label', 'Eliminar ' + item.name);
+      remove.setAttribute('aria-label', 'Delete ' + item.name);
       remove.onclick = () => {
-        try { sceneLibrary.remove(item.id); renderLibrary(); toast('Escena eliminada'); }
-        catch { toast('No se pudo eliminar la escena. Se conserva el archivo anterior.'); }
+        try { sceneLibrary.remove(item.id); renderLibrary(); toast('Scene deleted'); }
+        catch { toast('Could not delete the scene. The saved library is unchanged.'); }
       };
       row.append(restore, remove);
       libraryList.append(row);
@@ -291,9 +291,9 @@
       nameInput.value = '';
       nameInput.blur();
       renderLibrary();
-      toast('Escena guardada')
+      toast('Scene saved')
     } catch (error) {
-      toast(error.message || 'No se pudo guardar la escena');
+      toast(error.message || 'Could not save the scene');
     }
   };
   renderLibrary();
@@ -302,15 +302,15 @@
   const close = make('button', 'av-icon-button av-about-close');
   close.type = 'button';
   close.append(icon('close'));
-  close.setAttribute('aria-label', 'Cerrar información');
+  close.setAttribute('aria-label', 'Close information');
   const aboutLogo = logo.cloneNode();
   aboutLogo.className = 'av-about-logo';
   dialog.append(
     close,
     aboutLogo,
-    make('h2', '', 'Ángulos de vuelo'),
-    make('p', '', 'Compara ocho ángulos de vuelo en 3D. Cambia el sistema de referencia, superpone ángulos y guarda escenas para revisarlas después.'),
-    make('div', 'av-about-version', 'Versión ' + window.FlightAnglesVersion + ' · Funciona sin conexión')
+    make('h2', '', 'Flight Angles'),
+    make('p', '', 'Compare eight flight angles in 3D. Switch reference frames, display angles together, and save scenes to revisit later.'),
+    make('div', 'av-about-version', 'Version ' + window.FlightAnglesVersion + ' · Works offline')
   );
   document.body.append(dialog);
   about.onclick = () => dialog.showModal();

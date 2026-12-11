@@ -14,19 +14,19 @@ function initializeGeometryUI() {
   const details = [...sidebar.querySelectorAll(":scope > details")];
   for (const detail of details) sections[2].append(detail);
   const panels = [sections[0], sections[2], sections[1]];
-  const labels = ["Orientación", "Ejes y planos", "Escenas"];
+  const labels = ["Orientation", "Axes and planes", "Scenes"];
   const heading = document.createElement("div");
   heading.className = "configuration-heading";
   const overline = document.createElement("span");
   overline.className = "eyebrow";
-  overline.textContent = "ÁNGULOS DE VUELO";
+  overline.textContent = "FLIGHT ANGLES";
   const headingText = document.createElement("strong");
-  headingText.textContent = "Visor de ángulos";
+  headingText.textContent = "Angle viewer";
   heading.append(overline, headingText);
   const navigation = document.createElement("div");
   navigation.className = "configuration-nav";
   navigation.setAttribute("role", "tablist");
-  navigation.setAttribute("aria-label", "Controles del visor");
+  navigation.setAttribute("aria-label", "Viewer controls");
   const container = document.createElement("div");
   container.className = "configuration-panels";
   const tabs = panels.map((panel, index) => {
@@ -82,10 +82,10 @@ function initializeGeometryUI() {
   select(0);
   const aircraftLabel = document.createElement("label");
   aircraftLabel.className = "geometry-aircraft-label";
-  aircraftLabel.textContent = "Representación 3D";
+  aircraftLabel.textContent = "3D model";
   const aircraft = document.createElement("select");
   aircraft.id = "geometry-aircraft";
-  aircraft.append(new Option("Avión didáctico", ""), ...aircraftCatalog.map(item => new Option(item.name, item.id)));
+  aircraft.append(new Option("Training aircraft", ""), ...aircraftCatalog.map(item => new Option(item.name, item.id)));
   aircraft.value = pe.aircraftId;
   aircraft.onchange = () => {
     pe.aircraftId = aircraft.value;
@@ -99,16 +99,16 @@ function initializeGeometryUI() {
   root.querySelector(".toolbar").classList.add("geometry-toolbar");
   document.getElementById("capture").onclick = () => {
     if (!zt?.domElement) {
-      hs("El visor 3D todavía no está disponible.");
+      hs("The 3D viewer is unavailable.");
       return;
     }
     zt.render(os, un);
     zt.domElement.toBlob(blob => {
       if (!blob) {
-        hs("No se pudo generar la captura.");
+        hs("Could not create the screenshot.");
         return;
       }
-      downloadBlob("angulos-de-vuelo.png", blob);
+      downloadBlob("flight-angles.png", blob);
     }, "image/png");
   };
   Object.assign(window.FlightAnglesGeometry, {

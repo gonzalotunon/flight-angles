@@ -1,36 +1,36 @@
-# Ángulos de vuelo
+# Flight Angles
 
-**Ángulos de Euler, ataque y resbalamiento en 3D.** Gira el avión, cambia el sistema de referencia y observa entre qué ejes y planos se mide cada uno de los ocho ángulos.
+Explore Euler angles, angle of attack, and sideslip in 3D. Rotate the aircraft, switch reference frames, and see exactly how each of the eight angles is measured.
 
-**[Descargar Ángulos de vuelo para PC](https://github.com/gonzalotunon/angulos-de-vuelo/releases/latest)**
+**[Download Flight Angles for PC](https://github.com/gonzalotunon/flight-angles/releases/latest)**
 
-Descarga el archivo `-PC.zip` de **Assets**, extráelo y abre `Angulos-de-vuelo/index.html` con doble clic. Funciona sin instalación y sin conexión en un navegador con WebGL.
+Download the `-PC.zip` file from **Assets**, extract it, and double-click `Flight-Angles/index.html`. The viewer runs offline in a WebGL-enabled browser with no installation.
 
-![Ángulos de vuelo mostrando el ángulo de balance del avión y sus referencias geométricas](docs/visor.png)
+![Flight Angles showing aircraft roll and its geometric references](docs/viewer.png)
 
-## Qué puedes hacer
+## What you can do
 
-- Ajusta la orientación del avión y de la velocidad. El visor calcula los ángulos relacionados.
-- Superpone varios ángulos y consulta sus fórmulas y construcciones equivalentes.
-- Alterna entre los cinco sistemas de referencia y muestra los ejes y planos que te interesen.
-- Guarda escenas en el navegador o expórtalas como JSON para compartirlas.
+- Set five independent angles and see how the other three change.
+- Display several angle arcs together and compare their definitions, formulas, and equivalent constructions.
+- Switch between five reference frames and show the axes and planes you want to inspect.
+- Save scenes in the browser or export them as JSON to share.
 
 <details>
-<summary>Desarrollo</summary>
+<summary>Development</summary>
 
-Se requiere Node.js 20 o posterior. El proyecto no usa dependencias de npm.
+Requires Node.js 20 or later. There are no npm dependencies.
 
-| Tarea | Comando |
+| Task | Command |
 | --- | --- |
-| Vista previa local | `node tools/dev.mjs` |
-| Pruebas | `node --test` |
-| Compilación en `dist/` | `node tools/build.mjs` |
-| HTML portátil en `dist/portable/index.html` | `node tools/build.mjs --portable` |
+| Start the local preview | `node tools/dev.mjs` |
+| Run the tests | `node --test` |
+| Build into `dist/` | `node tools/build.mjs` |
+| Build the portable HTML at `dist/portable/index.html` | `node tools/build.mjs --portable` |
 
-La vista previa se abre en `http://127.0.0.1:4174/`. En Windows puedes usar `Probar visor.cmd` y `Detener vista previa.cmd`.
+Open `http://127.0.0.1:4174/` to use the development preview. On Windows, you can also use `Preview viewer.cmd` and `Stop preview.cmd`.
 
-El modelo y los controles están en [`src/geometry/`](src/geometry/). Las definiciones se editan en [`src/data/angles.json`](src/data/angles.json) y la interfaz y las escenas en [`src/shell/`](src/shell/). Conserva el orden de ensamblado de [`tools/build.mjs`](tools/build.mjs) y la compatibilidad con las escenas existentes.
+The model and controls are in [`src/geometry/`](src/geometry/). Angle definitions are in [`src/data/angles.json`](src/data/angles.json), and the interface and scene library are in [`src/shell/`](src/shell/). Preserve the geometry assembly order in [`tools/build.mjs`](tools/build.mjs) and compatibility with existing scene files.
 
 </details>
 
-Three.js r170 y OrbitControls se incluyen bajo la [licencia MIT de Three.js](vendor/LICENSE-Three.js.txt). [Procedencia de la biblioteca](vendor/provenance.json).
+Three.js r170 and OrbitControls are included under the [Three.js MIT license](vendor/LICENSE-Three.js.txt). [Source and version details](vendor/provenance.json).

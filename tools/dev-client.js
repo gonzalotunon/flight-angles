@@ -1,13 +1,13 @@
 // Served only by the PC development server.
 (() => {
   const build = document.currentScript.dataset.build;
-  const key = 'angulos-de-vuelo-dev-session';
+  const key = 'flight-angles-dev-session';
   try {
     const previous = JSON.parse(sessionStorage.getItem(key) || 'null');
     if (previous?.scene) window.FlightAnglesGeometry.importScene(previous.scene);
     if (previous?.page) window.FlightAnglesApp.openPage(previous.page);
     sessionStorage.removeItem(key);
-  } catch (error) { console.warn('No se pudo recuperar la sesión de pruebas.', error); }
+  } catch (error) { console.warn('Could not restore the development session.', error); }
   function preserve() {
     try {
       sessionStorage.setItem(key, JSON.stringify({
@@ -18,7 +18,7 @@
     catch { /* Scene saving in the application remains available. */ }
   }
   function notify(type, extra = {}) {
-    window.parent.postMessage({ app: 'angulos-de-vuelo-dev', type, ...extra }, location.origin);
+    window.parent.postMessage({ app: 'flight-angles-dev', type, ...extra }, location.origin);
   }
   const events = new EventSource('/__dev/events');
   events.addEventListener('ready', event => {
@@ -36,7 +36,7 @@
       Object.assign(panel.style, { position: 'fixed', inset: '10px 10px auto', zIndex: '99999', padding: '14px', background: '#741f31', color: 'white', font: '13px system-ui', borderRadius: '8px', whiteSpace: 'pre-wrap' });
       document.body.append(panel);
     }
-    panel.textContent = 'Revisa el último cambio. Se mantiene la versión anterior.\n' + message;
+    panel.textContent = 'The build failed. The preview is still running the previous build.\n' + message;
     notify('build-error', { message });
   });
   events.onerror = () => notify('disconnected');

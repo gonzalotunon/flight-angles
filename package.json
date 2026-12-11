@@ -1,10 +1,12 @@
 {
-  "name": "angulos-de-vuelo",
-  "version": "1.0.3",
+  "name": "flight-angles",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
-  "description": "Visor 3D de ángulos y sistemas de referencia de vuelo",
-  "engines": { "node": ">=20" },
+  "description": "Interactive 3D viewer for Euler angles, angle of attack, and sideslip",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node tools/dev.mjs",
     "build": "node tools/build.mjs",

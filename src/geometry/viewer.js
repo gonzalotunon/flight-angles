@@ -3,97 +3,97 @@ var Fe = i => document.querySelector(i),
   ph = i => [...document.querySelectorAll(i)],
   en = {
     psi: {
-      s: "\u03C8",
-      name: "Gui\xF1ada del avi\xF3n",
+      s: "ψ",
+      name: "Aircraft yaw",
       group: "body",
       min: -180,
       max: 180,
-      desc: "Entre x del horizonte y la proyecci\xF3n horizontal de x del cuerpo. Se mide en el plano horizontal.",
-      formula: "\u03C8: direcci\xF3n horizontal del morro; no incluye su elevaci\xF3n."
+      desc: "From the local horizon x-axis to the horizontal projection of the body x-axis.",
+      formula: "ψ describes the horizontal direction of the nose."
     },
     theta: {
-      s: "\u03B8",
-      name: "Asiento del avi\xF3n",
+      s: "θ",
+      name: "Aircraft pitch",
       group: "body",
       min: -89.9,
       max: 89.9,
-      desc: "Entre el eje longitudinal del avi\xF3n y su proyecci\xF3n sobre el plano horizontal. Positivo con el morro hacia arriba.",
-      formula: "\u03B8 = \u03B1 + \u03B3 solo en movimiento sim\xE9trico en un plano vertical, con alas a nivel."
+      desc: "Between the body x-axis and its horizontal projection. Positive nose-up.",
+      formula: "θ = α + γ in symmetric, wings-level flight in a vertical plane."
     },
     phi: {
-      s: "\u03C6",
-      name: "Balance del avi\xF3n",
+      s: "φ",
+      name: "Aircraft roll",
       group: "body",
       min: -180,
       max: 180,
-      desc: "Entre y del cuerpo y la intersecci\xF3n del plano transversal yb\u2013zb con el horizontal. El arco est\xE1 en el plano perpendicular al fuselaje.",
-      formula: "\u2113 = plano(yb, zb) \u2229 plano horizontal. \u03C6 se mide entre \u2113 e yb."
+      desc: "Between the intersection of the body y–z plane with the horizontal plane and the body y-axis.",
+      formula: "ℓ = plane(yb, zb) ∩ horizontal plane. φ is measured from ℓ to yb."
     },
     chi: {
-      s: "\u03C7",
-      name: "Gui\xF1ada de velocidad",
+      s: "χ",
+      name: "Air-relative course",
       group: "wind",
       min: -180,
       max: 180,
-      desc: "Entre x del horizonte y la proyecci\xF3n horizontal de la velocidad aerodin\xE1mica. Sigue la direcci\xF3n de avance por el aire.",
-      formula: "\u03C7 describe el azimut de V, mientras que \u03C8 describe el del morro."
+      desc: "From the local horizon x-axis to the horizontal projection of the air-relative velocity.",
+      formula: "χ describes the azimuth of V. ψ describes the azimuth of the nose."
     },
     gamma: {
-      s: "\u03B3",
-      name: "Asiento de velocidad",
+      s: "γ",
+      name: "Flight-path angle",
       group: "wind",
       min: -89.9,
       max: 89.9,
-      desc: "Entre la velocidad aerodin\xE1mica y el plano horizontal. Positivo cuando Vaire apunta hacia arriba; la subida respecto al suelo tambi\xE9n depende del viento vertical.",
-      formula: "Componente vertical de Vaire = V sen \u03B3. h\u0307 = V sen \u03B3 + Vviento,h. xw sigue la direcci\xF3n de Vaire."
+      desc: "Between the air-relative velocity and the horizontal plane. Positive when the velocity points above the horizon.",
+      formula: "Upward component of air-relative velocity = V sin γ. Add the vertical wind component to get the rate of climb relative to the ground."
     },
     mu: {
-      s: "\u03BC",
-      name: "Balance de velocidad",
+      s: "μ",
+      name: "Wind-axis bank",
       group: "wind",
       min: -180,
       max: 180,
-      desc: "Entre yw y la intersecci\xF3n del plano yw\u2013zw con el horizontal. Se mide girando alrededor de la direcci\xF3n de la velocidad xw.",
-      formula: "\u03BC y \u03C6 pertenecen a marcos distintos; en general no coinciden."
+      desc: "From the intersection of the wind y–z plane with the horizontal plane to the wind y-axis.",
+      formula: "μ describes the wind frame. φ describes the body frame."
     },
     alpha: {
-      s: "\u03B1",
-      name: "\xC1ngulo de ataque",
+      s: "α",
+      name: "Angle of attack",
       group: "relative",
       min: -89,
       max: 89,
-      desc: "Entre xb y la proyecci\xF3n de la velocidad sobre el plano de simetr\xEDa xb\u2013zb. No es, en general, el \xE1ngulo total entre xb y xw.",
-      formula: "\u03B1 = atan2(w, u). Si \u03B2 = 0, xw est\xE1 en el plano de simetr\xEDa."
+      desc: "From the body x-axis to the air-relative velocity projected onto the body x–z plane.",
+      formula: "α = atan2(w, u). At β = 0, xw lies in the symmetry plane."
     },
     beta: {
-      s: "\u03B2",
-      name: "Resbalamiento",
+      s: "β",
+      name: "Sideslip",
       group: "relative",
       min: -89,
       max: 89,
-      desc: "Entre la velocidad y su proyecci\xF3n en el plano de simetr\xEDa. Positivo cuando la velocidad tiene componente hacia el ala derecha.",
-      formula: "\u03B2 = arcsen(v / V). \u03B2 = 0 implica que V est\xE1 en el plano xb\u2013zb."
+      desc: "From the air-relative velocity projected onto the body x–z plane to the air-relative velocity vector. Positive toward the right wing.",
+      formula: "β = asin(v / V). At β = 0, V lies in the body x–z plane."
     }
   },
   Jr = [
-    ["axes", "h", "Horizonte local \xB7 Fh", "#71849a", !0],
-    ["axes", "b", "Cuerpo \xB7 Fb", "#c48821", !0],
-    ["axes", "w", "Viento \xB7 Fw", "#168eac", !1],
-    ["axes", "e", "Tierra \xB7 Fe", "#2a9686", !1],
-    ["axes", "i", "Inercial \xB7 FI", "#8866bb", !1],
-    ["planes", "horizontal", "Plano horizontal", "#71849a", !0],
-    ["planes", "symmetry", "Simetr\xEDa \xB7 xb\u2013zb", "#7965a8", !1],
-    ["planes", "transverse", "Transversal \xB7 yb\u2013zb", "#b397ca", !0],
-    ["planes", "bodywing", "Plano xb\u2013yb", "#c5a558", !1],
-    ["planes", "windsymmetry", "Plano xw\u2013zw", "#59b7c9", !1],
-    ["planes", "windtransverse", "Plano yw\u2013zw", "#6cbdc5", !1],
-    ["planes", "trajectory", "Vertical de la velocidad", "#87a787", !1],
-    ["extras", "aircraft", "Avi\xF3n 3D", "#8192a4", !0],
-    ["extras", "velocity", "Vector velocidad \xB7 V", "#168eac", !0],
-    ["extras", "turnNormal", "Normal horizontal de trayectoria", "#dc4873", !1],
-    ["extras", "projection", "Proyecci\xF3n horizontal de yb", "#db7d14", !0],
-    ["extras", "intersection", "Intersecci\xF3n del plano transversal", "#1a9a6d", !0],
-    ["extras", "labels", "Etiquetas de ejes y vectores", "#71849a", !0]
+    ["axes", "h", "Local horizon · Fh", "#71849a", !0],
+    ["axes", "b", "Body · Fb", "#c48821", !0],
+    ["axes", "w", "Wind · Fw", "#168eac", !1],
+    ["axes", "e", "Earth · Fe", "#2a9686", !1],
+    ["axes", "i", "Inertial · FI", "#8866bb", !1],
+    ["planes", "horizontal", "Horizontal plane", "#71849a", !0],
+    ["planes", "symmetry", "Symmetry · xb–zb", "#7965a8", !1],
+    ["planes", "transverse", "Transverse · yb–zb", "#b397ca", !0],
+    ["planes", "bodywing", "xb–yb plane", "#c5a558", !1],
+    ["planes", "windsymmetry", "xw–zw plane", "#59b7c9", !1],
+    ["planes", "windtransverse", "yw–zw plane", "#6cbdc5", !1],
+    ["planes", "trajectory", "Vertical plane through velocity", "#87a787", !1],
+    ["extras", "aircraft", "3D aircraft", "#8192a4", !0],
+    ["extras", "velocity", "Velocity vector · V", "#168eac", !0],
+    ["extras", "turnNormal", "Horizontal flight-path normal", "#dc4873", !1],
+    ["extras", "projection", "Horizontal projection of yb", "#db7d14", !0],
+    ["extras", "intersection", "Transverse plane intersection", "#1a9a6d", !0],
+    ["extras", "labels", "Axis and vector labels", "#71849a", !0]
   ],
   pe = {
     aircraftId: "",
@@ -143,10 +143,10 @@ var nr = null,
   Gx = [0, 1, 0, 0, 0, -1, -1, 0, 0],
   Gn = i => new D(...i),
   Oo = i => new ht().set(i[0], i[1], i[2], 0, i[3], i[4], i[5], 0, i[6], i[7], i[8], 0, 0, 0, 0, 1),
-  Oi = i => (Math.abs(i) < .05 ? 0 : i).toLocaleString("es-ES", {
+  Oi = i => (Math.abs(i) < .05 ? 0 : i).toLocaleString("en-US", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1
-  }) + "\xB0";
+  }) + "°";
 
 function hs(i) {
   Fe("#toast").textContent = i, Fe("#toast").classList.add("visible"), clearTimeout(Ld), Ld = setTimeout(() => Fe("#toast").classList.remove("visible"), 3e3)
@@ -176,7 +176,7 @@ function _h() {
 }
 
 function Ud(i, e = !0) {
-  if (!i || !i.angles) throw Error("Archivo de escena no reconocido.");
+  if (!i || !i.angles) throw Error("Unrecognized scene file.");
   pe.aircraftId = ai(i.aircraftId) === "plane" ? "" : i.aircraftId, (i.mode === "body" || i.mode === "wind") && (pe.mode = i.mode);
   for (let [t, n] of Object.entries(en)) Number.isFinite(i.angles[t]) && (pe.angles[t] = t === "alpha" ? mn(i.angles[t], -180, 180) : ["theta", "gamma", "beta"].includes(t) ? mn(i.angles[t], -90, 90) : mn(i.angles[t], n.min, n.max));
   ["h", "b", "w", "e", "i"].includes(i.reference) && (pe.reference = i.reference), [...Object.keys(en), "none", "all"].includes(i.focus) && (pe.focus = i.focus), Number.isFinite(i.opacity) && (pe.opacity = mn(i.opacity, .02, .4));
@@ -187,17 +187,17 @@ function Ud(i, e = !0) {
   else if (pe.focus !== "all" && !pe.visibleAngles.includes(pe.focus)) pe.focus = pe.visibleAngles.at(-1);
   if (i.flags)
     for (let t of Jr) typeof i.flags[t[1]] == "boolean" && (pe.flags[t[1]] = i.flags[t[1]]);
-  e && hs("Escena cargada.")
+  e && hs("Scene loaded.")
 }
 
 function Xx() {
-  Fe("#angle-controls").innerHTML = ["body", "wind", "relative"].map(i => `<div class="angle-group" data-group="${i}"><div class="group-header"><strong>${{body:"Cuerpo \u2192 horizonte",wind:"Viento \u2192 horizonte",relative:"Cuerpo \u2194 viento"}[i]}</strong><span id="tag-${i}"></span></div>${Object.entries(en).filter(([,e])=>e.group===i).map(([e,t])=>`<div class="angle-control" id="row-${e}"><label class="angle-label" for="range-${e}"><span><span class="angle-symbol">${t.s}</span>${t.name.replace(" del avi\xF3n","").replace("\xC1ngulo de ","")}</span><span class="number-wrap"><input aria-label="${t.name} en grados" id="num-${e}" type="number" min="${t.min}" max="${t.max}" step="0.1"><span>\xB0</span></span></label><input aria-label="Ajustar ${t.name}" type="range" min="${t.min}" max="${t.max}" step="0.1" id="range-${e}"></div>`).join("")}</div>`).join("");
+  Fe("#angle-controls").innerHTML = ["body", "wind", "relative"].map(i => `<div class="angle-group" data-group="${i}"><div class="group-header"><strong>${{body:"Body → horizon",wind:"Wind → horizon",relative:"Body ↔ wind"}[i]}</strong><span id="tag-${i}"></span></div>${Object.entries(en).filter(([,e])=>e.group===i).map(([e,t])=>`<div class="angle-control" id="row-${e}"><label class="angle-label" for="range-${e}"><span><span class="angle-symbol">${t.s}</span>${t.name}</span><span class="number-wrap"><input aria-label="${t.name} in degrees" id="num-${e}" type="number" min="${t.min}" max="${t.max}" step="0.1"><span>°</span></span></label><input aria-label="Adjust ${t.name}" type="range" min="${t.min}" max="${t.max}" step="0.1" id="range-${e}"></div>`).join("")}</div>`).join("");
   for (let i of Object.keys(en))
     for (let e of ["num", "range"]) Fe("#" + e + "-" + i).addEventListener("input", t => {
       let n = Number(t.target.value);
       Number.isFinite(n) && (pe.angles[i] = mn(n, en[i].min, en[i].max), Yt())
     });
-  Fe("#visibility-controls").innerHTML = ["axes", "planes", "extras"].map(i => `<div class="check-heading">${{axes:"Sistemas de ejes",planes:"Planos",extras:"Construcciones"}[i]}</div>${Jr.filter(e=>e[0]===i).map(e=>`<label class="check-row"><input type="checkbox" id="flag-${e[1]}"><span class="check-dot" style="background:${e[3]}"></span>${e[2]}</label>`).join("")}`).join("");
+  Fe("#visibility-controls").innerHTML = ["axes", "planes", "extras"].map(i => `<div class="check-heading">${{axes:"Reference frames",planes:"Planes",extras:"Constructions"}[i]}</div>${Jr.filter(e=>e[0]===i).map(e=>`<label class="check-row"><input type="checkbox" id="flag-${e[1]}"><span class="check-dot" style="background:${e[3]}"></span>${e[2]}</label>`).join("")}`).join("");
   for (let i of Jr) Fe("#flag-" + i[1]).addEventListener("change", e => {
     pe.flags[i[1]] = e.target.checked, Yt()
   });
@@ -210,8 +210,8 @@ function Xx() {
     pe[i] = mn(Number(e.target.value) || 0, i === "latitude" ? -90 : -180, i === "latitude" ? 90 : 180), Yt()
   };
   ph("[data-preset]").forEach(i => i.onclick = () => Yx(i.dataset.preset)), ph("[data-camera]").forEach(i => i.onclick = () => Kr(i.dataset.camera)), Fe("#reset-camera").onclick = () => Kr("perspective"), Fe("#rotate-model").onclick = () => {
-    pe.rotate = !pe.rotate, Fe("#rotate-model").setAttribute("aria-pressed", pe.rotate), Fe("#mouse-hint").textContent = pe.rotate ? "Arrastra para girar el avi\xF3n \xB7 Rueda para acercar" : "Arrastra para orbitar \xB7 Rueda para acercar \xB7 Bot\xF3n derecho para desplazar", hs(pe.rotate ? "Giro del avi\xF3n activo. \u03B1 y \u03B2 se conservan." : "Arrastre de c\xE1mara activo.")
-  }, Fe("#save-scene").onclick = () => qx("angulos-de-vuelo-escena.json", JSON.stringify(_h(), null, 2), "application/json"), Fe("#load-scene").onclick = () => Fe("#scene-file").click(), Fe("#scene-file").onchange = async i => {
+    pe.rotate = !pe.rotate, Fe("#rotate-model").setAttribute("aria-pressed", pe.rotate), Fe("#mouse-hint").textContent = pe.rotate ? "Drag to rotate the aircraft · Scroll to zoom" : "Drag to orbit · Scroll to zoom · Right-drag to pan", hs(pe.rotate ? "Aircraft rotation enabled. α and β stay fixed." : "Camera orbit enabled.")
+  }, Fe("#save-scene").onclick = () => qx("flight-angles-scene.json", JSON.stringify(_h(), null, 2), "application/json"), Fe("#load-scene").onclick = () => Fe("#scene-file").click(), Fe("#scene-file").onchange = async i => {
     try {
       let e = i.target.files[0];
       if (!e) return;
@@ -250,7 +250,7 @@ function Yx(i) {
     phi: t[2],
     alpha: t[3],
     beta: t[4]
-  }), pe.focus = t[5], pe.visibleAngles = [pe.focus], pe.flags.b = !0, pe.flags.h = !0, pe.flags.w = ["turn", "slip", "climb"].includes(i), pe.flags.transverse = i === "balance", pe.flags.symmetry = ["slip", "climb"].includes(i), pe.flags.projection = i === "balance", pe.flags.intersection = i === "balance", Yt(), Kr("perspective"), hs("Escena: " + Fe(`[data-preset="${i}"]`).textContent)
+  }), pe.focus = t[5], pe.visibleAngles = [pe.focus], pe.flags.b = !0, pe.flags.h = !0, pe.flags.w = ["turn", "slip", "climb"].includes(i), pe.flags.transverse = i === "balance", pe.flags.symmetry = ["slip", "climb"].includes(i), pe.flags.projection = i === "balance", pe.flags.intersection = i === "balance", Yt(), Kr("perspective"), hs("Scene: " + Fe(`[data-preset="${i}"]`).textContent)
 }
 var Dd = new Map;
 
@@ -482,7 +482,7 @@ function Qx(i, e, t, n, s, r, a = "") {
     beta: "#b64480"
   } [e];
   if (Math.abs(s) < .001) {
-    mh(i, en[e].s + " 0\xB0" + (a ? " \xB7 " + a : ""), it(t, r + .35), o, .66, !1);
+    mh(i, en[e].s + " 0°" + (a ? " · " + a : ""), it(t, r + .35), o, .66, !1);
     return
   }
   let l = Ue(s),
@@ -518,7 +518,7 @@ function Qx(i, e, t, n, s, r, a = "") {
     [0, 0, 0], h.at(-1)
   ], o, !1, .5);
   let f = it(Pn(it(t, Math.cos(l / 2)), it(n, Math.sin(l / 2))), r + .32);
-  mh(i, en[e].s + " " + Oi(s) + (a ? " \xB7 " + a : ""), f, o, .66, !1)
+  mh(i, en[e].s + " " + Oi(s) + (a ? " · " + a : ""), f, o, .66, !1)
 }
 
 function getVisibleAngles() {
@@ -577,7 +577,7 @@ function Nd(i, e) {
     Qx(i, e, arc.start, arc.tangent, arc.angle, 2 + offset + index * .72, "");
     if (index === 0 && (e === "alpha" || e === "beta" && !getVisibleAngles().includes("alpha"))) {
       let direction = e === "alpha" ? arc.end : arc.start;
-      mh(i, "V proyectada", it(direction, 4.6), "#8851b8", .48, !1);
+      mh(i, "Projected V", it(direction, 4.6), "#8851b8", .48, !1);
     }
   });
 }
@@ -612,16 +612,16 @@ function ev() {
   for (let [f, g] of Object.entries(li)) g.visible = pe.flags[f], g.children[0].material.opacity = pe.opacity;
   if (sr.visible = pe.flags.horizontal, Jx(xn), pe.flags.velocity && $r(xn, it(c, 5.8), ls.w, "V", [0, 0, 0], .3), pe.flags.turnNormal) {
     let f = [-Math.sin(Ue(e.chi)), Math.cos(Ue(e.chi)), 0];
-    $r(xn, it(f, 5), "#dc4873", "referencia horizontal", [0, 0, 0], .25)
+    $r(xn, it(f, 5), "#dc4873", "horizontal reference", [0, 0, 0], .25)
   }
   if (pe.flags.intersection) {
     let f = [-Math.sin(Ue(e.psi)), Math.cos(Ue(e.psi)), 0];
-    Fo(xn, [it(f, -4.4), it(f, 4.4)], ls.intersection), $r(xn, it(f, 3.6), ls.intersection, "referencia horizontal", [0, 0, 0], .2)
+    Fo(xn, [it(f, -4.4), it(f, 4.4)], ls.intersection), $r(xn, it(f, 3.6), ls.intersection, "horizontal reference", [0, 0, 0], .2)
   }
   if (pe.flags.projection) {
     let f = it(o, 4.1),
       g = [f[0], f[1], 0];
-    qt(g) > .01 && $r(xn, g, ls.projection, "proy. horizontal y_b", [0, 0, 0], .2), Fo(xn, [f, g], ls.projection, !0);
+    qt(g) > .01 && $r(xn, g, ls.projection, "horizontal proj. y_b", [0, 0, 0], .2), Fo(xn, [f, g], ls.projection, !0);
     let _ = new dt(new Zt(.055, 10, 8), new Xt({
       color: ls.projection
     }));
@@ -640,28 +640,28 @@ function tv() {
     }
     Fe("#row-" + n).classList.toggle("computed", r)
   }
-  for (let n of ["body", "wind", "relative"]) Fe("#tag-" + n).textContent = n === "relative" || n === pe.mode ? "editable" : "calculado";
+  for (let n of ["body", "wind", "relative"]) Fe("#tag-" + n).textContent = n === "relative" || n === pe.mode ? "editable" : "calculated";
   for (let n of ["body", "wind"]) Fe("#mode-" + n).classList.toggle("active", pe.mode === n), Fe("#mode-" + n).setAttribute("aria-pressed", pe.mode === n);
   for (let n of Jr) Fe("#flag-" + n[1]).checked = pe.flags[n[1]];
-  Fe("#reference").value = pe.reference, Fe("#angle-focus").value = pe.focus, Fe("#plane-opacity").value = pe.opacity, Fe("#opacity-value").textContent = Math.round(pe.opacity * 100) + " %", Fe("#latitude").value = pe.latitude, Fe("#longitude").value = pe.longitude, Fe("#singularity").hidden = !(St.singular || Math.abs(St.angles.theta) > 89 || Math.abs(St.angles.gamma) > 89);
+  Fe("#reference").value = pe.reference, Fe("#angle-focus").value = pe.focus, Fe("#plane-opacity").value = pe.opacity, Fe("#opacity-value").textContent = Math.round(pe.opacity * 100) + "%", Fe("#latitude").value = pe.latitude, Fe("#longitude").value = pe.longitude, Fe("#singularity").hidden = !(St.singular || Math.abs(St.angles.theta) > 89 || Math.abs(St.angles.gamma) > 89);
   let i = {
-    h: "HORIZONTE LOCAL",
-    b: "CUERPO",
-    w: "VIENTO",
-    e: "TIERRA",
-    i: "INERCIAL"
+    h: "LOCAL HORIZON",
+    b: "BODY",
+    w: "WIND",
+    e: "EARTH",
+    i: "INERTIAL"
   };
-  Fe("#reference-name").textContent = "REFERENCIA \xB7 " + i[pe.reference], Fe("#state-summary").textContent = "\u03B8 " + Oi(St.angles.theta) + "   \xB7   \u03B3 " + Oi(St.angles.gamma) + "   \xB7   \u03B1 " + Oi(St.angles.alpha), Fe("#independent-status").textContent = "5 \xE1ngulos independientes \xB7 " + (pe.mode === "body" ? "\u03C8, \u03B8, \u03C6, \u03B1, \u03B2" : "\u03C7, \u03B3, \u03BC, \u03B1, \u03B2");
+  Fe("#reference-name").textContent = "REFERENCE · " + i[pe.reference], Fe("#state-summary").textContent = "θ " + Oi(St.angles.theta) + "   ·   γ " + Oi(St.angles.gamma) + "   ·   α " + Oi(St.angles.alpha), Fe("#independent-status").textContent = "5 independent angles · " + (pe.mode === "body" ? "ψ, θ, φ, α, β" : "χ, γ, μ, α, β");
   let e = en[pe.focus];
-  Fe("#focus-value").textContent = e ? Oi(St.angles[pe.focus]) : "8 \xE1ngulos", Fe("#focus-title").textContent = e ? e.s + " \xB7 " + e.name : pe.focus === "all" ? "Las ocho medidas de orientaci\xF3n" : "Vista libre", Fe("#focus-description").textContent = e ? e.desc : pe.focus === "all" ? "Los arcos muestran medidas de una misma configuraci\xF3n. Para distinguir mejor una construcci\xF3n, selecciona un \xFAnico \xE1ngulo." : "Activa ejes y planos, o selecciona un \xE1ngulo para observar su construcci\xF3n geom\xE9trica.", Fe("#focus-formula").textContent = e ? e.formula : "", Fe("#angle-occurrences").replaceChildren(...(e ? Xr(St, pe.focus) : []).map(n => {
+  Fe("#focus-value").textContent = e ? Oi(St.angles[pe.focus]) : "8 angles", Fe("#focus-title").textContent = e ? e.s + " · " + e.name : pe.focus === "all" ? "All eight angles" : "Free view", Fe("#focus-description").textContent = e ? e.desc : pe.focus === "all" ? "Each arc measures an angle in the current orientation. Select a single angle to inspect its geometry." : "Show axes and planes, or select an angle to inspect its geometry.", Fe("#focus-formula").textContent = e ? e.formula : "", Fe("#angle-occurrences").replaceChildren(...(e ? Xr(St, pe.focus) : []).map(n => {
     let s = document.createElement("li");
-    return s.textContent = `${e.s} = ${Oi(n.angle)}: ${n.from} \u2192 ${n.to}`, s
+    return s.textContent = `${e.s} = ${Oi(n.angle)}: ${n.from} → ${n.to}`, s
   })), Fe("#angle-coincidences").replaceChildren(...wd(St, pe.focus).map(n => {
     let s = document.createElement("p");
     return s.textContent = n, s
   }));
   let t = nt(Math.asin(mn(Nt(St.body, 1)[2], -1, 1)));
-  Fe("#projection-note").textContent = pe.focus === "phi" && pe.flags.projection ? "Balance \u03C6 = " + Oi(St.angles.phi) + " \xB7 Inclinaci\xF3n de yb respecto a la horizontal = " + Oi(t) + ". Son medidas distintas." : "";
+  Fe("#projection-note").textContent = pe.focus === "phi" && pe.flags.projection ? "Roll φ = " + Oi(St.angles.phi) + " · Inclination of yb relative to the horizontal plane = " + Oi(t) + ". These are different angles." : "";
   window.flightAngleStudy?.update({
     ..._h(),
     angles: St.angles,
@@ -719,12 +719,12 @@ window.FlightAnglesGeometry = {
     pe.reference = focus === "phi" || family === "relative" ? "b" : focus === "mu" ? "w" : "h";
     Yt();
     Kr(["psi", "chi", "beta"].includes(focus) ? "top" : ["theta", "gamma", "alpha"].includes(focus) ? "side" : "front");
-    hs("Vista simplificada de " + en[focus].s + ". Puedes ajustar los ejes y planos.");
+    hs("Isolated " + en[focus].s + ". You can adjust the axes and planes.");
   }
 };
 document.addEventListener('visibilitychange', () => setViewerActive(viewerRequested));
 try {
   Xx(), Kx(), Yt()
 } catch (i) {
-  Fe("#loading").hidden = !1, Fe("#loading").textContent = "No se pudo iniciar el visor 3D. Comprueba que la aceleraci\xF3n gr\xE1fica est\xE9 habilitada en el navegador.", console.error(i)
+  Fe("#loading").hidden = !1, Fe("#loading").textContent = "Could not start the 3D viewer. Check that hardware acceleration is enabled in your browser.", console.error(i)
 }

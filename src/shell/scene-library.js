@@ -7,14 +7,14 @@
       const raw=storage.getItem(KEY);
       if(raw===null)return [];
       let rows;
-      try{rows=JSON.parse(raw);}catch{throw new Error('No se pudieron leer las escenas guardadas. No se han modificado.');}
-      if(!Array.isArray(rows)||rows.some(row=>!row||typeof row.id!=='string'||!row.id||typeof row.name!=='string'||!row.scene||typeof row.scene!=='object'||Array.isArray(row.scene)))throw new Error('El archivo de escenas no es compatible. No se ha modificado.');
+      try{rows=JSON.parse(raw);}catch{throw new Error('Could not read the saved scenes. They are unchanged.');}
+      if(!Array.isArray(rows)||rows.some(row=>!row||typeof row.id!=='string'||!row.id||typeof row.name!=='string'||!row.scene||typeof row.scene!=='object'||Array.isArray(row.scene)))throw new Error('The scene library format is unsupported. It is unchanged.');
       return rows;
     }
     function save(name,scene){
-      if(typeof name!=='string'||!name.trim()||name.trim().length>40||!scene||typeof scene!=='object'||Array.isArray(scene))throw new Error('Nombre o escena no válidos.');
+      if(typeof name!=='string'||!name.trim()||name.trim().length>40||!scene||typeof scene!=='object'||Array.isArray(scene))throw new Error('Invalid scene name or data.');
       const rows=list();
-      if(rows.length>=LIMIT)throw new Error('Tu colección admite hasta 30 escenas.');
+      if(rows.length>=LIMIT)throw new Error('You can save up to 30 scenes.');
       const word=new Uint32Array(1);global.crypto.getRandomValues(word);
       let id=Date.now().toString(36)+'-'+word[0].toString(36);
       while(rows.some(row=>row.id===id))id+='x';

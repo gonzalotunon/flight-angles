@@ -24,10 +24,10 @@ test('reactivating inside a frame cannot create duplicate loops and errors cance
 });
 function library(initial=null){let raw=initial;const storage={getItem:()=>raw,setItem:(_key,value)=>{raw=value;}};const ctx={crypto:webcrypto};runInNewContext(read('src/shell/scene-library.js'),ctx);return {api:ctx.FlightAnglesSceneLibrary.create(storage),raw:()=>raw,storage};}
 test('scene library preserves damaged files and failed writes rather than silently replacing them',()=>{
- for(const raw of ['broken','{}','[{"id":"bad","name":"x","scene":null}]']){const l=library(raw);assert.throws(()=>l.api.save('Nueva',{angles:{}}));assert.throws(()=>l.api.remove('bad'));assert.equal(l.raw(),raw);}
- const l=library();l.api.save('Anterior',{angles:{phi:40}});const before=l.raw();l.storage.setItem=()=>{throw Error('quota');};assert.throws(()=>l.api.save('Otra',{angles:{}}));assert.throws(()=>l.api.remove(JSON.parse(before)[0].id));assert.equal(l.raw(),before);
+ for(const raw of ['broken','{}','[{"id":"bad","name":"x","scene":null}]']){const l=library(raw);assert.throws(()=>l.api.save('New',{angles:{}}));assert.throws(()=>l.api.remove('bad'));assert.equal(l.raw(),raw);}
+ const l=library();l.api.save('Previous',{angles:{phi:40}});const before=l.raw();l.storage.setItem=()=>{throw Error('quota');};assert.throws(()=>l.api.save('Another',{angles:{}}));assert.throws(()=>l.api.remove(JSON.parse(before)[0].id));assert.equal(l.raw(),before);
 });
 test('scene library retains existing entries and creates distinct IDs and a bounded collection',()=>{
- const l=library('[{"id":"legacy","name":"Guardada","scene":{"angles":{"phi":40}},"extra":"keep"}]');const one=l.api.save(' Uno ',{angles:{phi:10}}),two=l.api.save('Dos',{angles:{phi:20}});assert.notEqual(one,two);assert.equal(l.api.list().find(r=>r.id==='legacy').extra,'keep');l.api.remove(one);assert.equal(l.api.list().length,2);
- for(let i=2;i<30;i++)l.api.save('Escena '+i,{angles:{}});const before=l.raw();assert.throws(()=>l.api.save('Límite',{angles:{}}),/30/);assert.equal(l.raw(),before);
+ const l=library('[{"id":"legacy","name":"Guardada","scene":{"angles":{"phi":40}},"extra":"keep"}]');const one=l.api.save(' One ',{angles:{phi:10}}),two=l.api.save('Two',{angles:{phi:20}});assert.notEqual(one,two);assert.equal(l.api.list().find(r=>r.id==='legacy').extra,'keep');l.api.remove(one);assert.equal(l.api.list().length,2);
+ for(let i=2;i<30;i++)l.api.save('Scene '+i,{angles:{}});const before=l.raw();assert.throws(()=>l.api.save('Limit',{angles:{}}),/30/);assert.equal(l.raw(),before);
 });
