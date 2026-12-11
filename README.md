@@ -4,12 +4,12 @@ Visor 3D interactivo para estudiar los ocho ángulos que relacionan los ejes cue
 
 ## Descargar y abrir
 
-1. Abre la [última versión](https://github.com/gonzalotunon/astroview-visor/releases/latest) y descarga el archivo `Astroview-Visor.html` de **Assets**.
-2. Haz doble clic en el archivo descargado para abrirlo en el navegador.
+1. Abre la [última versión](https://github.com/gonzalotunon/astroview-visor/releases/latest) y descarga el archivo que termina en `-PC.zip` en **Assets**.
+2. Extrae el ZIP y abre `Astroview-Visor/index.html` con doble clic.
 
 El HTML incluye los estilos, el modelo 3D y todos los recursos. Puedes moverlo o copiarlo a otro ordenador y abrirlo sin instalar nada ni conectarte a Internet. El navegador debe tener WebGL habilitado.
 
-También puedes descargar `Astroview-Visor-v*-PC.zip`. Dentro encontrarás el mismo HTML con el nombre `index.html`. **Source code (zip)** contiene los archivos de desarrollo.
+Los dos archivos **Source code** que añade GitHub contienen el código fuente.
 
 ![Astroview Visor mostrando el ángulo de balance del avión y sus referencias geométricas](docs/visor.png)
 
