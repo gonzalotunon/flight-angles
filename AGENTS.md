@@ -7,6 +7,4 @@ Proyecto activo: visor de ángulos de vuelo para navegador en PC.
 - `src/shell/`: interfaz y escenas guardadas. Conservar el formato JSON para importar escenas previas.
 - `node --test` ejecuta las pruebas. `node tools/build.mjs` prepara el visor en `dist/`.
 - `node tools/dev.mjs` inicia la vista previa en el puerto 4174. Reutiliza el servidor si ya está activo.
-- Versionar el código de PC. El empaquetado Android local y las salidas generadas están excluidos por `.gitignore`.
-
-`../Astroview/` conserva la app anterior. El simulador universitario original está en otro proyecto. Los cambios futuros del visor se hacen en esta carpeta.
+- Versionar el código fuente del visor. Las salidas generadas están excluidas por `.gitignore` y se distribuyen en las releases.

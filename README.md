@@ -1,22 +1,27 @@
 # Astroview Visor
 
-Visor web para estudiar ocho ángulos de vuelo en 3D desde el PC. Permite mostrar varios ángulos a la vez, cambiar entre cinco sistemas de referencia, consultar fórmulas y guardar escenas de estudio.
+Visor 3D para estudiar los ocho ángulos de vuelo y sus cinco sistemas de referencia. Puedes mostrar varios ángulos a la vez, activar ejes y planos y consultar las fórmulas de cada ángulo.
 
-## Probar en PC
+## Descargar y abrir
 
-Abre `Probar visor.cmd`. El visor está en [127.0.0.1:4174](http://127.0.0.1:4174/) y se recarga al guardar cambios cuando está activo el servidor de desarrollo. [Vista de pruebas](http://127.0.0.1:4174/preview.html) permite alternar entre tamaños de móvil, tableta y PC.
+1. Abre la [última versión](https://github.com/gonzalotunon/astroview-visor/releases/latest) y descarga el archivo que termina en `-PC.zip` en **Assets**.
+2. Extrae el ZIP completo.
+3. En la carpeta `Astroview-Visor`, haz doble clic en `index.html`.
 
-Se necesita Node.js 20 o posterior. No hay paquetes que instalar. En cualquier sistema con Node.js puedes arrancar el servidor con `node tools/dev.mjs` y abrir el visor en el navegador.
-
-## Código fuente
-
-- [`src/index.html`](src/index.html) define la estructura del visor.
-- [`src/styles/`](src/styles/) contiene los estilos.
-- [`src/geometry/`](src/geometry/) contiene los cálculos, modelos y controles 3D.
-- [`src/data/angles.json`](src/data/angles.json) contiene las definiciones de los ángulos. [`src/guide/`](src/guide/) las presenta junto con las fórmulas.
-
-`node --test` ejecuta las pruebas. `node tools/build.mjs` genera una versión estática lista para servir desde `dist/`.
+El visor funciona en el navegador sin instalación, sin Node.js y sin conexión. Mantén juntos los archivos extraídos.
 
 ## Escenas
 
-Las escenas se guardan en el navegador. Para pasar una escena del Laboratorio anterior, expórtala como JSON y usa **Escenas → Importar escena** en Astroview Visor.
+Las escenas se guardan en el navegador. Para llevarlas a otro equipo, usa **Escenas → Exportar escena** y luego **Importar escena** con el archivo JSON.
+
+## Desarrollo
+
+La vista previa de desarrollo, las pruebas y la compilación requieren Node.js 20 o posterior. No hay dependencias de npm que instalar.
+
+| Tarea | Comando |
+| --- | --- |
+| Abrir la vista previa en `http://127.0.0.1:4174/` | `node tools/dev.mjs` |
+| Ejecutar las pruebas | `node --test` |
+| Generar los archivos para distribuir en `dist/` | `node tools/build.mjs` |
+
+[`src/geometry/`](src/geometry/) contiene el modelo 3D y sus controles. [`src/data/angles.json`](src/data/angles.json) reúne las definiciones de los ángulos y [`src/shell/`](src/shell/) contiene la interfaz y la gestión de escenas.
