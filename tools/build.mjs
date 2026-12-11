@@ -14,7 +14,13 @@ function insertOnce(source, marker, content) {
   return source.replace(marker, () => content);
 }
 
-export async function build({version} = {}) {
+function inlineElement(tag, source) {
+  const parserTokens = tag === 'script' ? /<!--|<\/?script(?=[\s/>])/i : /<\/style(?=[\s/>])/i;
+  if (parserTokens.test(source)) throw new Error(`El contenido de ${tag} contiene un delimitador HTML.`);
+  return `<${tag}>\n${source}\n</${tag}>`;
+}
+
+export async function build({version, portable = false} = {}) {
   const [template, vendor, vendorLicense, geometry, styles, definitions, guide, frameLoop, sceneLibrary, shell, config, logo] =
     await Promise.all([
       read('src/index.html'),
@@ -35,34 +41,43 @@ export async function build({version} = {}) {
   if (typeof version !== 'string' || !/^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$/.test(version)) {
     throw new Error('Versión de aplicación inválida.');
   }
+  const logoUrl = portable ? `data:image/png;base64,${logo.toString('base64')}` : 'logo.png';
   const scripts = {
     'frame-loop.js': frameLoop,
     // The engine fragments and vendor aliases share this private scope.
     'geometry.js': `(()=>{\n${vendor}\n${geometry.join('\n')}\n})();\n`,
     'guide.js': insertOnce(guide, '__ASTROVIEW_ANGLE_DEFINITIONS__', JSON.stringify(JSON.parse(definitions))),
     'scene-library.js': sceneLibrary,
-    'app.js': `window.AstroviewVersion = ${JSON.stringify(version)};\n${shell}`
+    'app.js': `window.AstroviewVersion = ${JSON.stringify(version)};\n`
+      + insertOnce(shell, '__ASTROVIEW_LOGO_URL__', JSON.stringify(logoUrl))
   };
   for (const [filename, source] of Object.entries(scripts)) new Script(source, {filename});
+  const css = styles.join('\n');
+  const styleTag = portable ? inlineElement('style', css) : '<link rel="stylesheet" href="app.css">';
+  const scriptTags = portable
+    ? Object.entries(scripts).map(([name, source]) => inlineElement(
+      'script', name === 'geometry.js' ? `/*\n${vendorLicense.trim()}\n*/\n${source}` : source
+    ))
+    : Object.keys(scripts).map(name => `<script src="${name}"></script>`);
   const html = insertOnce(
-    insertOnce(template, '<!-- ASTROVIEW:STYLES -->', '<link rel="stylesheet" href="app.css">'),
+    insertOnce(template, '<!-- ASTROVIEW:STYLES -->', styleTag),
     '<!-- ASTROVIEW:SCRIPTS -->',
-    Object.keys(scripts).map(name => `<script src="${name}"></script>`).join('\n')
+    scriptTags.join('\n')
   );
-  const files = {
+  const files = portable ? {'index.html': html} : {
     'index.html': html,
     ...scripts,
-    'app.css': styles.join('\n'),
+    'app.css': css,
     'logo.png': logo,
     'LICENSE-Three.js.txt': vendorLicense
   };
   const hash = createHash('sha256');
   for (const [name, content] of Object.entries(files)) hash.update(name).update(content);
   const manifest = {id: hash.digest('hex').slice(0, 16), version, files: Object.keys(files)};
-  const destination = path.join(root, 'dist');
+  const destination = portable ? path.join(root, 'dist', 'portable') : path.join(root, 'dist');
   await mkdir(destination, {recursive: true});
   await Promise.all(Object.entries(files).map(([name, content]) => writeFile(path.join(destination, name), content)));
-  await writeFile(path.join(destination, 'build.json'), JSON.stringify(manifest, null, 2) + '\n');
+  if (!portable) await writeFile(path.join(destination, 'build.json'), JSON.stringify(manifest, null, 2) + '\n');
   return manifest;
 }
 
@@ -71,8 +86,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const flag = process.argv.indexOf('--app-version');
     const version = flag < 0 ? undefined : process.argv[flag + 1];
     if (flag >= 0 && !version) throw new Error('Falta el valor de --app-version.');
-    const manifest = await build({version});
-    console.log(`Astroview Visor preparado en dist/ (${manifest.id})`);
+    const portable = process.argv.includes('--portable');
+    const manifest = await build({version, portable});
+    const output = portable ? 'dist/portable/index.html' : 'dist/';
+    console.log(`Astroview Visor preparado en ${output} (${manifest.id})`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

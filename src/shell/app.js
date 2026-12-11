@@ -49,7 +49,7 @@
   const header = make('header', 'av-header');
   const brand = make('div', 'av-brand');
   const logo = make('img', 'av-logo');
-  logo.src = 'logo.png';
+  logo.src = __ASTROVIEW_LOGO_URL__;
   logo.alt = 'Astroview: avión y ángulo de ataque';
   const wordmark = make('div', 'av-wordmark');
   wordmark.append(make('strong', '', 'Astroview Visor'), make('span', '', 'Ángulos de vuelo'));

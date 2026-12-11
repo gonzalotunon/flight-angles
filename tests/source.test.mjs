@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {Script, createContext, runInContext} from 'node:vm';
+import {build} from '../tools/build.mjs';
 
 const project = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, project), 'utf8').replace(/\r\n/g, '\n');
@@ -85,6 +86,19 @@ test('the HTML template contains no inline executable code or simulator pages', 
     assert.ok(ids.includes(id), `required geometry hook: ${id}`);
   }
   assert.doesNotMatch(geometrySources.join('\n'), /#sim-|simulation-root|model-root/);
+});
+
+test('the portable build ships an executable HTML with its styles, logo and license embedded', async () => {
+  const manifest = await build({portable: true});
+  assert.deepEqual(manifest.files, ['index.html']);
+  const html = read('dist/portable/index.html');
+  assert.match(html, /<style>[\s\S]+?<\/style>/i);
+  assert.doesNotMatch(html, /<script\b[^>]+\bsrc\s*=|<link\b[^>]+\brel=["']stylesheet["']/i);
+  assert.match(html, /logo\.src = "data:image\/png;base64,/);
+  assert.ok(html.includes(read('vendor/LICENSE-Three.js.txt').trim()));
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+  assert.ok(scripts.length > 0);
+  for (const [, source] of scripts) assert.doesNotThrow(() => new Script(source));
 });
 
 test('axis rotations preserve the north-east-down sign conventions', () => {

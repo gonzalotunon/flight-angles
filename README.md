@@ -4,11 +4,12 @@ Visor 3D interactivo para estudiar los ocho ángulos que relacionan los ejes cue
 
 ## Descargar y abrir
 
-1. Abre la [última versión](https://github.com/gonzalotunon/astroview-visor/releases/latest) y descarga el archivo que termina en `-PC.zip` en **Assets**.
-2. Extrae el ZIP completo.
-3. En la carpeta `Astroview-Visor`, haz doble clic en `index.html`.
+1. Abre la [última versión](https://github.com/gonzalotunon/astroview-visor/releases/latest) y descarga el archivo `Astroview-Visor.html` de **Assets**.
+2. Haz doble clic en el archivo descargado para abrirlo en el navegador.
 
-El visor funciona sin instalación, sin Node.js y sin conexión. Mantén juntos los archivos extraídos y usa un navegador con WebGL habilitado.
+El HTML incluye los estilos, el modelo 3D y todos los recursos. Puedes moverlo o copiarlo a otro ordenador y abrirlo sin instalar nada ni conectarte a Internet. El navegador debe tener WebGL habilitado.
+
+También puedes descargar `Astroview-Visor-v*-PC.zip`. Dentro encontrarás el mismo HTML con el nombre `index.html`. **Source code (zip)** contiene los archivos de desarrollo.
 
 ![Astroview Visor mostrando el ángulo de balance del avión y sus referencias geométricas](docs/visor.png)
 
@@ -29,7 +30,8 @@ La vista previa de desarrollo, las pruebas y la compilación requieren Node.js 2
 | --- | --- |
 | Abrir la vista previa en `http://127.0.0.1:4174/` | `node tools/dev.mjs` |
 | Ejecutar las pruebas | `node --test` |
-| Generar los archivos para distribuir en `dist/` | `node tools/build.mjs` |
+| Compilar el visor con los recursos por separado en `dist/` | `node tools/build.mjs` |
+| Generar el HTML portátil en `dist/portable/index.html` | `node tools/build.mjs --portable` |
 
 En Windows, `Probar visor.cmd` y `Detener vista previa.cmd` abren y cierran el servidor de desarrollo. Para comprobar distintos tamaños de pantalla, abre `http://127.0.0.1:4174/preview.html`.
 
